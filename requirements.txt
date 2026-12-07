@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-learn
+matplotlib
+simspace        # only for step 1 (making the synthetic tissues)
+# optional, used by the comparison step if installed (same as comparison.ipynb):
+# hnswlib
+# faiss-cpu

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sketchsearch"
+version = "0.1.0"
+description = "Sketch-based near-neighbor indexing of cellular neighborhoods in spatial omics data"
+readme = "README.md"
+authors = [{name = "Sai"}, {name = "Yash"}, {name = "Shaker"}]
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "scikit-learn"]
+
+[project.optional-dependencies]
+plots = ["matplotlib"]
+tutorials = ["pandas", "matplotlib", "anndata"]
+tissues = ["simspace", "matplotlib"]
+fast = ["faiss-cpu", "hnswlib"]
+
+[project.urls]
+Homepage = "https://github.com/sdharma5/sketchsearch"
+Documentation = "https://sketchsearch.readthedocs.io"
+
+[project.scripts]
+sketchsearch = "sketchsearch.cli:main"
+
+[tool.setuptools]
+packages = ["sketchsearch"]
