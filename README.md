@@ -104,7 +104,7 @@ One row per query and rank, with the columns `query_id`, `query_sample`, `rank`,
 
 ## Reproducing the project experiments
 
-The full study runs with `run_all.py`, which requires a clone of the repository. [reproduce/README.md](reproduce/README.md) is the step-by-step guide to rerunning everything, the main study, the hexagon tray and the tutorials, with the saved results kept in the repository:
+The full study runs with `run_all.py`, which requires a clone of the repository. [reproduce/README.md](reproduce/README.md) is the step-by-step guide to rerunning everything, the main study, the hexagonal ring profiles and the tutorials, with the saved results kept in the repository:
 
 ```bash
 git clone https://github.com/sdharma5/sketchsearch.git
@@ -125,23 +125,25 @@ In Google Colab, `run_all.ipynb` mounts Google Drive and runs the same command. 
 | `exact` | `sketchsearch/exact.py` | exact search results, used as the answer key for every other method |
 | `team` | `sketchsearch/exact.py` | one combined results table and summary plots |
 | `comparison` | `sketchsearch/comparison.py` | LSH compared with k-means, k-d tree, HNSW and FAISS |
-| `hexagon` | `sketchsearch/hexagon.py` | the hexagon tray: arrangement test, region matching, cost and fast search, in `results/synthetic/hexagon/` |
+| `hexagon` | `sketchsearch/hexagon.py` | hexagonal ring profiles: arrangement test, region agreement, cost and fast search, in `results/synthetic/hexagon/` |
 
 Steps always run in this order. Steps that create data skip anything that already exists, so dataset folders, splits and signature files are never overwritten.
 
 **Settings.** `sketchsearch/config.py` defines the project folder, the data source (`'synthetic'` or `'real'`) and the split (`'val'` or `'test'`). These can also be set with the `run_all.py` flags. All other settings are at the top of each module. Every setting was chosen on the validation queries only. The test split is meant to be run once, at the end.
 
-## Hexagon tray
+## Hexagonal ring profiles
 
-A neighborhood profile records how many cells of each type are near a cell, but not where they are. The `hexagon` module, `sketchsearch/hexagon.py`, adds profiles that keep the arrangement: for every cell, a tray of 19 hexagon cups in three rings is laid around it, sized by the distance to its 6th nearest cell, and the cell types are counted in each cup. The main description, *Rings with direction*, keeps the six cups of ring 1 apart and is compared at the tray's six turns with weighted Jaccard similarity. On test neighborhoods built so that counts alone cannot tell layouts apart, it picks the right layout for 0.739 of the 10 best matches, against 0.331 for counting.
+A neighborhood profile records the composition of a cell's neighborhood but not its arrangement, so a neighborhood with tumor cells at its center and one with tumor cells along one side have the same profile. The `hexagon` module adds profiles that also record where the cell types lie. Each cell is surrounded by a hexagonal grid of 19 bins in three rings, scaled by its distance to its 6th nearest neighbor, and the cell types are counted in each bin. The main profile type, *Rings with direction*, keeps the six bins of the middle ring separate and is compared under all six rotations of that ring with weighted Jaccard similarity.
 
-It runs as one more step of `run_all.py`. The arrangement test needs no data and runs in under a minute; region matching, cost and the fast search use the simulated tissues, and parts whose data is missing are skipped:
+On synthetic test neighborhoods whose layouts cannot be distinguished by composition, 0.739 of the 10 best matches with Rings with direction have the same layout as the query, against 0.331 with the standard profile (0.333 is chance). Region agreement on the simulated tissues is unchanged (0.879 against 0.877). The method and results are described on the [documentation page](https://sketchsearch.readthedocs.io/en/latest/hexagon.html).
+
+The `hexagon` step of `run_all.py` runs the analysis. The arrangement test needs no data and takes under a minute. Region agreement, cost and the fast search use the simulated tissues and are skipped if those are missing:
 
 ```bash
 python run_all.py --folder /path/to/project --steps hexagon
 ```
 
-See [reproduce/README.md](reproduce/README.md) for each part, the numbers it should print and the saved results behind the report, and the [hexagon tray tutorial](https://sketchsearch.readthedocs.io/en/latest/notebooks/tutorials/hexagon.html) for a walk-through.
+[reproduce/README.md](reproduce/README.md) lists the values each part should print and the saved results behind the report, and the [tutorial](https://sketchsearch.readthedocs.io/en/latest/notebooks/tutorials/hexagon.html) walks through the arrangement test.
 
 ## Validation
 
@@ -149,7 +151,7 @@ On the `n1000_seed0` dataset (validation split), the package reproduces the resu
 
 ## Documentation
 
-Tutorials and full documentation are available at https://sketchsearch.readthedocs.io. The tutorials comprise a quick start on simulated data and three applications to published CODEX data: the mouse spleen (Goltsev et al., 2018), colorectal cancer (Schürch et al., 2020) and the human tonsil (Tan et al., 2025), and a tutorial on the hexagon tray. To build the documentation locally:
+Tutorials and full documentation are available at https://sketchsearch.readthedocs.io. The tutorials comprise a quick start on simulated data and three applications to published CODEX data: the mouse spleen (Goltsev et al., 2018), colorectal cancer (Schürch et al., 2020) and the human tonsil (Tan et al., 2025), and a tutorial on hexagonal ring profiles. To build the documentation locally:
 
 ```bash
 pip install -r docs/requirements.txt

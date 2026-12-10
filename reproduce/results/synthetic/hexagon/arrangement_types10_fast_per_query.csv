@@ -1,4 +1,4 @@
-control_seed,queries,layout,recipe,representation,same_layout_share
+control_seed,queries,layout,recipe,representation,layout_agreement
 0,val,halves,5,C,0.44827586206896547
 0,val,halves,5,C,0.2625
 0,val,halves,5,C,0.4894736842105263

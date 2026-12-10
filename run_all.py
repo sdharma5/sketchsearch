@@ -7,7 +7,7 @@
   5. exact        Yash: exact search (the answer key)
   6. team         Yash: everyone's results in one table, plus plots
   7. comparison   Sai: LSH vs k-means, k-d tree, HNSW, FAISS
-  8. hexagon      the hexagon tray: arrangement test, region matching, cost, fast search
+  8. hexagon      Shaker: hexagonal ring profiles (arrangement test, region agreement, cost, fast search)
 
 Examples
   python run_all.py --folder /content/drive/MyDrive/project
