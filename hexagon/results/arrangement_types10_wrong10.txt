@@ -1,0 +1,43 @@
+Arrangement test with 10 cell types
+A cells: type 0, in the known layout. Every other cell: one of the types 1-9 at random, equal chances (seed 1010).
+Test neighborhoods built in memory (seeds 0, 1, 2), cup size d6, equal say per ring.
+Wrong labels: 10% of the cell labels of every library and query neighborhood (center cell excepted) get another type at random.
+
+seed 0: 1800 neighborhoods, 563935 cells, 15000 A cells; cells per type: 15000 61099 61052 60886 60810 61093 60826 61033 61386 60750
+        practice run: 44952 labels made wrong
+        final-test run: 44989 labels made wrong
+        library 1080 neighborhoods; 360 practice and 360 final-test queries
+seed 1: 1800 neighborhoods, 564817 cells, 15000 A cells; cells per type: 15000 60957 61122 61105 61358 61066 61299 60753 60877 61280
+        practice run: 45110 labels made wrong
+        final-test run: 45083 labels made wrong
+        library 1080 neighborhoods; 360 practice and 360 final-test queries
+seed 2: 1800 neighborhoods, 563072 cells, 15000 A cells; cells per type: 15000 61526 60970 60249 60549 61022 61068 60839 61144 60705
+        practice run: 44856 labels made wrong
+        final-test run: 44755 labels made wrong
+        library 1080 neighborhoods; 360 practice and 360 final-test queries
+
+FINAL-TEST QUERIES: same-layout share of the 10 best matches (mean of seeds; [lowest, highest seed])
+  description            overall                core     halves   mixed      5 A      8 A      12 A    
+  Counting               0.3352 [0.3297, 0.3431]  0.3376   0.3478   0.3201     0.3268   0.3412   0.3375
+  Shells                 0.6729 [0.6692, 0.6753]  0.9677   0.5654   0.4857     0.6829   0.6856   0.6503
+  Counting-big           0.3321 [0.3285, 0.3369]  0.3448   0.3235   0.3281     0.3346   0.3401   0.3215
+  Rings                  0.6144 [0.6092, 0.6236]  0.8922   0.5122   0.4386     0.6653   0.6369   0.5408
+  Rings with direction   0.6560 [0.6526, 0.6578]  0.8983   0.5701   0.4994     0.6803   0.6813   0.6064
+  gains over the baseline:
+    Shells                 0.6729 - 0.3352 (Counting) = +0.3378
+    Rings                  0.6144 - 0.3321 (Counting-big) = +0.2823
+    Rings with direction   0.6560 - 0.3321 (Counting-big) = +0.3239
+
+PRACTICE QUERIES: same-layout share of the 10 best matches (mean of seeds; [lowest, highest seed])
+  description            overall                core     halves   mixed      5 A      8 A      12 A    
+  Counting               0.3358 [0.3321, 0.3379]  0.3369   0.3362   0.3344     0.3335   0.3380   0.3359
+  Shells                 0.6706 [0.6686, 0.6728]  0.9709   0.5599   0.4810     0.6881   0.6651   0.6587
+  Counting-big           0.3330 [0.3225, 0.3439]  0.3390   0.3331   0.3269     0.3344   0.3388   0.3257
+  Rings                  0.6291 [0.6219, 0.6347]  0.8850   0.5508   0.4514     0.6844   0.6317   0.5711
+  Rings with direction   0.6655 [0.6617, 0.6692]  0.8875   0.6000   0.5089     0.6928   0.6828   0.6208
+  gains over the baseline:
+    Shells                 0.6706 - 0.3358 (Counting) = +0.3348
+    Rings                  0.6291 - 0.3330 (Counting-big) = +0.2961
+    Rings with direction   0.6655 - 0.3330 (Counting-big) = +0.3325
+
+Run time: 4.1 s

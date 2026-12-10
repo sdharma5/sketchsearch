@@ -1,0 +1,433 @@
+data_source,dataset,split,n_index,n_features,seed,noise_pct,method,config,reference,k,n_queries,recall_id_mean,recall_score_mean,score_loss_mean,n_returned_mean,missing_total,queries_with_missing,region_agreement_mean,query_ms_median,query_ms_p95,candidate_fraction_mean,build_s,index_bytes,peak_query_bytes,representation,kind,h_factor,weighting,condition,query_set,stat,region_drop_vs_C
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C,region,10,200,,,,,,,0.8935,1.3922129999741628,1.7424080000580484,1.0,,,,C,C,,,clean,all,value,0.0
+simspace,n10000_seed0,val,10000,20,0,0,exact_weighted,S,region,10,200,,,,,,,0.8895000000000001,1.408814500052813,1.8441234999954759,1.0,,,,S,S,,,clean,all,value,0.0039999999999998925
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C-big h=d6,region,10,200,,,,,,,0.75,1.7395654999745602,1.9657197499384438,1.0,,,,C-big h=d6,Cbig,1.0,,clean,all,value,0.14349999999999996
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C-big h=1.5d6,region,10,200,,,,,,,0.5920000000000001,1.8835409999837793,2.278340450016003,1.0,,,,C-big h=1.5d6,Cbig,1.5,,clean,all,value,0.3014999999999999
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=d6 total,region,10,200,,,,,,,0.8234999999999999,2.0835739999256475,3.08506494995413,1.0,,,,R h=d6 total,R,1.0,total,clean,all,value,0.07000000000000006
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=d6 equal,region,10,200,,,,,,,0.8684999999999999,2.0651825000186363,2.489148649959816,1.0,,,,R h=d6 equal,R,1.0,equal,clean,all,value,0.025000000000000022
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=1.5d6 total,region,10,200,,,,,,,0.7580000000000001,2.362045999973361,2.601842350077277,1.0,,,,R h=1.5d6 total,R,1.5,total,clean,all,value,0.13549999999999984
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=1.5d6 equal,region,10,200,,,,,,,0.8625,2.021941999998944,2.133445350045804,1.0,,,,R h=1.5d6 equal,R,1.5,equal,clean,all,value,0.030999999999999917
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=d6 total,region,10,200,,,,,,,0.8155000000000001,9.252587499986475,10.70241105005607,1.0,,,,D h=d6 total,D,1.0,total,clean,all,value,0.07799999999999985
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=d6 equal,region,10,200,,,,,,,0.8690000000000001,9.419724499991844,11.431297849981092,1.0,,,,D h=d6 equal,D,1.0,equal,clean,all,value,0.024499999999999855
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,200,,,,,,,0.7609999999999999,9.524268500001654,11.448151999962873,1.0,,,,D h=1.5d6 total,D,1.5,total,clean,all,value,0.13250000000000006
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,200,,,,,,,0.8715,8.55491400000119,9.782089699996275,1.0,,,,D h=1.5d6 equal,D,1.5,equal,clean,all,value,0.02199999999999991
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C,region,10,,,,,,,,0.8642857142857143,,,,,,,C,C,,,clean,interior h=d6,value,0.0
+simspace,n10000_seed0,val,10000,20,0,0,exact_weighted,S,region,10,,,,,,,,0.8528571428571428,,,,,,,S,S,,,clean,interior h=d6,value,0.011428571428571566
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.68,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=d6,value,0.18428571428571427
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5242857142857142,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=d6,value,0.3400000000000001
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.7899999999999999,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=d6,value,0.0742857142857144
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8471428571428571,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=d6,value,0.017142857142857237
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7185714285714284,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=d6,value,0.1457142857142859
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8371428571428572,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=d6,value,0.027142857142857135
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.78,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=d6,value,0.0842857142857143
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8485714285714285,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=d6,value,0.01571428571428579
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7042857142857143,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=d6,value,0.16000000000000003
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.84,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=d6,value,0.024285714285714355
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C,region,10,,,,,,,,0.8863636363636364,,,,,,,C,C,,,clean,interior h=1.5d6,value,0.0
+simspace,n10000_seed0,val,10000,20,0,0,exact_weighted,S,region,10,,,,,,,,0.8636363636363634,,,,,,,S,S,,,clean,interior h=1.5d6,value,0.02272727272727293
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.6818181818181818,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=1.5d6,value,0.20454545454545459
+simspace,n10000_seed0,val,10000,10,0,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5045454545454545,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=1.5d6,value,0.38181818181818183
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8272727272727274,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=1.5d6,value,0.05909090909090897
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8545454545454544,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=1.5d6,value,0.03181818181818197
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7181818181818183,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=1.5d6,value,0.1681818181818181
+simspace,n10000_seed0,val,10000,30,0,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8272727272727273,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=1.5d6,value,0.05909090909090908
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7772727272727273,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=1.5d6,value,0.10909090909090902
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8545454545454546,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=1.5d6,value,0.031818181818181746
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.6909090909090909,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=1.5d6,value,0.19545454545454544
+simspace,n10000_seed0,val,10000,80,0,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8272727272727273,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=1.5d6,value,0.05909090909090908
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C,region,10,200,,,,,,,0.8590000000000001,1.211178000005475,1.2816430500663498,1.0,,,,C,C,,,clean,all,value,0.0
+simspace,n10000_seed1,val,10000,20,1,0,exact_weighted,S,region,10,200,,,,,,,0.871,1.2325499999974454,1.5374096999948956,1.0,,,,S,S,,,clean,all,value,-0.0119999999999999
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C-big h=d6,region,10,200,,,,,,,0.769,1.5377505000628844,1.9667572499940889,1.0,,,,C-big h=d6,Cbig,1.0,,clean,all,value,0.09000000000000008
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C-big h=1.5d6,region,10,200,,,,,,,0.6285,1.8713229999889336,2.0986466499891776,1.0,,,,C-big h=1.5d6,Cbig,1.5,,clean,all,value,0.23050000000000015
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=d6 total,region,10,200,,,,,,,0.8145,1.8062794999877951,2.4258834499732984,1.0,,,,R h=d6 total,R,1.0,total,clean,all,value,0.044500000000000095
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=d6 equal,region,10,200,,,,,,,0.8755000000000002,1.9263979999095682,2.4608687000693408,1.0,,,,R h=d6 equal,R,1.0,equal,clean,all,value,-0.01650000000000007
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=1.5d6 total,region,10,200,,,,,,,0.7715,1.8460344999766676,1.9892359498953738,1.0,,,,R h=1.5d6 total,R,1.5,total,clean,all,value,0.08750000000000013
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=1.5d6 equal,region,10,200,,,,,,,0.8745,1.8205525000780653,1.8862642500664606,1.0,,,,R h=1.5d6 equal,R,1.5,equal,clean,all,value,-0.015499999999999958
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=d6 total,region,10,200,,,,,,,0.8280000000000001,8.422312499988038,12.004201250033475,1.0,,,,D h=d6 total,D,1.0,total,clean,all,value,0.031000000000000028
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=d6 equal,region,10,200,,,,,,,0.8735,8.210277999978643,8.833138499954885,1.0,,,,D h=d6 equal,D,1.0,equal,clean,all,value,-0.014499999999999957
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,200,,,,,,,0.7605000000000001,9.253418000014335,10.922167550097582,1.0,,,,D h=1.5d6 total,D,1.5,total,clean,all,value,0.09850000000000003
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,200,,,,,,,0.8745,8.274146500014012,10.544643949981491,1.0,,,,D h=1.5d6 equal,D,1.5,equal,clean,all,value,-0.015499999999999958
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C,region,10,,,,,,,,0.8857142857142857,,,,,,,C,C,,,clean,interior h=d6,value,0.0
+simspace,n10000_seed1,val,10000,20,1,0,exact_weighted,S,region,10,,,,,,,,0.9047619047619047,,,,,,,S,S,,,clean,interior h=d6,value,-0.01904761904761898
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.8111111111111111,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=d6,value,0.07460317460317456
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7619047619047619,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=d6,value,0.12380952380952381
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8555555555555556,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=d6,value,0.03015873015873005
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.9015873015873016,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=d6,value,-0.015873015873015928
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8476190476190475,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=d6,value,0.03809523809523818
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.9015873015873015,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=d6,value,-0.015873015873015817
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8761904761904761,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=d6,value,0.009523809523809601
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.9095238095238096,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=d6,value,-0.023809523809523947
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8682539682539683,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=d6,value,0.0174603174603174
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.9047619047619047,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=d6,value,-0.01904761904761898
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C,region,10,,,,,,,,0.8727272727272728,,,,,,,C,C,,,clean,interior h=1.5d6,value,0.0
+simspace,n10000_seed1,val,10000,20,1,0,exact_weighted,S,region,10,,,,,,,,0.8939393939393938,,,,,,,S,S,,,clean,interior h=1.5d6,value,-0.021212121212121016
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7696969696969697,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=1.5d6,value,0.10303030303030314
+simspace,n10000_seed1,val,10000,10,1,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7454545454545455,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=1.5d6,value,0.12727272727272732
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8303030303030301,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=1.5d6,value,0.0424242424242427
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8848484848484848,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=1.5d6,value,-0.012121212121211977
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8363636363636364,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=1.5d6,value,0.036363636363636376
+simspace,n10000_seed1,val,10000,30,1,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8727272727272727,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=1.5d6,value,1.1102230246251565e-16
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8606060606060606,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=1.5d6,value,0.0121212121212122
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.906060606060606,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=1.5d6,value,-0.033333333333333215
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8242424242424242,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=1.5d6,value,0.048484848484848575
+simspace,n10000_seed1,val,10000,80,1,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8727272727272727,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=1.5d6,value,1.1102230246251565e-16
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C,region,10,200,,,,,,,0.8775,1.3317219999748886,1.4436245000126746,1.0,,,,C,C,,,clean,all,value,0.0
+simspace,n10000_seed2,val,10000,20,2,0,exact_weighted,S,region,10,200,,,,,,,0.8895000000000001,1.4023050000560033,1.4921377999939978,1.0,,,,S,S,,,clean,all,value,-0.012000000000000122
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C-big h=d6,region,10,200,,,,,,,0.8669999999999999,1.7457330000070215,1.8709957499311258,1.0,,,,C-big h=d6,Cbig,1.0,,clean,all,value,0.010500000000000065
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C-big h=1.5d6,region,10,200,,,,,,,0.8015000000000001,1.7845615000169346,2.045751449986709,1.0,,,,C-big h=1.5d6,Cbig,1.5,,clean,all,value,0.07599999999999985
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=d6 total,region,10,200,,,,,,,0.866,2.070838999998159,2.248174299990069,1.0,,,,R h=d6 total,R,1.0,total,clean,all,value,0.011499999999999955
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=d6 equal,region,10,200,,,,,,,0.8985,2.10138500000312,2.2875035500931062,1.0,,,,R h=d6 equal,R,1.0,equal,clean,all,value,-0.02100000000000002
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=1.5d6 total,region,10,200,,,,,,,0.847,2.0993455000279937,3.5806811000441026,1.0,,,,R h=1.5d6 total,R,1.5,total,clean,all,value,0.03049999999999997
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=1.5d6 equal,region,10,200,,,,,,,0.8830000000000001,2.083590000040658,2.1523924000632633,1.0,,,,R h=1.5d6 equal,R,1.5,equal,clean,all,value,-0.005500000000000171
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=d6 total,region,10,200,,,,,,,0.8684999999999999,9.005139500004589,11.131794950000538,1.0,,,,D h=d6 total,D,1.0,total,clean,all,value,0.009000000000000008
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=d6 equal,region,10,200,,,,,,,0.895,8.986649999997098,10.92859995004005,1.0,,,,D h=d6 equal,D,1.0,equal,clean,all,value,-0.01750000000000007
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,200,,,,,,,0.8569999999999999,8.468644000004133,9.920057349921763,1.0,,,,D h=1.5d6 total,D,1.5,total,clean,all,value,0.020500000000000074
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,200,,,,,,,0.9,8.166423500028941,9.383268999982874,1.0,,,,D h=1.5d6 equal,D,1.5,equal,clean,all,value,-0.022500000000000075
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C,region,10,,,,,,,,0.8196969696969697,,,,,,,C,C,,,clean,interior h=d6,value,0.0
+simspace,n10000_seed2,val,10000,20,2,0,exact_weighted,S,region,10,,,,,,,,0.8363636363636364,,,,,,,S,S,,,clean,interior h=d6,value,-0.01666666666666672
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.796969696969697,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=d6,value,0.022727272727272707
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.740909090909091,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=d6,value,0.07878787878787874
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.803030303030303,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=d6,value,0.01666666666666672
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8484848484848485,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=d6,value,-0.028787878787878807
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.781818181818182,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=d6,value,0.037878787878787734
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8181818181818182,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=d6,value,0.0015151515151514694
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7999999999999999,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=d6,value,0.01969696969696977
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8348484848484848,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=d6,value,-0.015151515151515138
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8015151515151515,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=d6,value,0.018181818181818188
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8454545454545456,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=d6,value,-0.025757575757575868
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C,region,10,,,,,,,,0.8275862068965517,,,,,,,C,C,,,clean,interior h=1.5d6,value,0.0
+simspace,n10000_seed2,val,10000,20,2,0,exact_weighted,S,region,10,,,,,,,,0.8517241379310343,,,,,,,S,S,,,clean,interior h=1.5d6,value,-0.024137931034482585
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7999999999999998,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=1.5d6,value,0.02758620689655189
+simspace,n10000_seed2,val,10000,10,2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7793103448275862,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=1.5d6,value,0.0482758620689655
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8034482758620689,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=1.5d6,value,0.024137931034482807
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.7896551724137929,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=1.5d6,value,0.03793103448275881
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7689655172413792,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=1.5d6,value,0.05862068965517253
+simspace,n10000_seed2,val,10000,30,2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8103448275862069,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=1.5d6,value,0.017241379310344862
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=1.5d6,value,0.027586206896551668
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.7758620689655172,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=1.5d6,value,0.051724137931034475
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.793103448275862,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=1.5d6,value,0.034482758620689724
+simspace,n10000_seed2,val,10000,80,2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8448275862068966,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=1.5d6,value,-0.017241379310344862
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8766666666666666,,,,,,,C,C,,,clean,all,mean,0.0
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8590000000000001,,,,,,,C,C,,,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8935,,,,,,,C,C,,,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8833333333333333,,,,,,,S,S,,,clean,all,mean,-0.00666666666666671
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.871,,,,,,,S,S,,,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8895000000000001,,,,,,,S,S,,,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7953333333333333,,,,,,,C-big h=d6,Cbig,1.0,,clean,all,mean,0.08133333333333337
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.75,,,,,,,C-big h=d6,Cbig,1.0,,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.8669999999999999,,,,,,,C-big h=d6,Cbig,1.0,,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.674,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,all,mean,0.20266666666666663
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5920000000000001,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.8015000000000001,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8346666666666667,,,,,,,R h=d6 total,R,1.0,total,clean,all,mean,0.04200000000000004
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8145,,,,,,,R h=d6 total,R,1.0,total,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.866,,,,,,,R h=d6 total,R,1.0,total,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8808333333333334,,,,,,,R h=d6 equal,R,1.0,equal,clean,all,mean,-0.004166666666666689
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8684999999999999,,,,,,,R h=d6 equal,R,1.0,equal,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8985,,,,,,,R h=d6 equal,R,1.0,equal,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7921666666666667,,,,,,,R h=1.5d6 total,R,1.5,total,clean,all,mean,0.08449999999999998
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7580000000000001,,,,,,,R h=1.5d6 total,R,1.5,total,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.847,,,,,,,R h=1.5d6 total,R,1.5,total,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8733333333333334,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,all,mean,0.0033333333333332624
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8625,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8830000000000001,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8373333333333334,,,,,,,D h=d6 total,D,1.0,total,clean,all,mean,0.0393333333333333
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8155000000000001,,,,,,,D h=d6 total,D,1.0,total,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8684999999999999,,,,,,,D h=d6 total,D,1.0,total,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8791666666666668,,,,,,,D h=d6 equal,D,1.0,equal,clean,all,mean,-0.0025000000000000577
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8690000000000001,,,,,,,D h=d6 equal,D,1.0,equal,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.895,,,,,,,D h=d6 equal,D,1.0,equal,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7928333333333333,,,,,,,D h=1.5d6 total,D,1.5,total,clean,all,mean,0.08383333333333338
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7605000000000001,,,,,,,D h=1.5d6 total,D,1.5,total,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8569999999999999,,,,,,,D h=1.5d6 total,D,1.5,total,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.882,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,all,mean,-0.005333333333333375
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8715,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,all,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.9,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,all,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8565656565656566,,,,,,,C,C,,,clean,interior h=d6,mean,0.0
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8196969696969697,,,,,,,C,C,,,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8857142857142857,,,,,,,C,C,,,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8646608946608946,,,,,,,S,S,,,clean,interior h=d6,mean,-0.008095238095238044
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8363636363636364,,,,,,,S,S,,,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.9047619047619047,,,,,,,S,S,,,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7626936026936026,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=d6,mean,0.09387205387205384
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.68,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.8111111111111111,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.6756998556998557,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=d6,mean,0.18086580086580087
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5242857142857142,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7619047619047619,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8161952861952863,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=d6,mean,0.04037037037037039
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.7899999999999999,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8555555555555556,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8657383357383357,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=d6,mean,-0.009172679172679166
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8471428571428571,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.9015873015873016,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7826695526695526,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=d6,mean,0.07389610389610395
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7185714285714284,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8476190476190475,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8523039923039923,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=d6,mean,0.004261664261664262
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8181818181818182,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.9015873015873015,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8187301587301586,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=d6,mean,0.03783549783549789
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.78,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8761904761904761,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8643145743145744,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=d6,mean,-0.007748917748917765
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8348484848484848,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.9095238095238096,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7913516113516114,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=d6,mean,0.06521404521404521
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7042857142857143,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8682539682539683,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8634054834054834,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=d6,mean,-0.006839826839826831
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.84,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.9047619047619047,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=d6,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8622257053291537,,,,,,,C,C,,,clean,interior h=1.5d6,mean,0.0
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8275862068965517,,,,,,,C,C,,,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C,region,10,,,,,,,,0.8863636363636364,,,,,,,C,C,,,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8697666318355971,,,,,,,S,S,,,clean,interior h=1.5d6,mean,-0.007540926506443557
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8517241379310343,,,,,,,S,S,,,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,20,0-2,0,exact_weighted,S,region,10,,,,,,,,0.8939393939393938,,,,,,,S,S,,,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7505050505050503,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=1.5d6,mean,0.1117206548241032
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.6818181818181818,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7999999999999998,,,,,,,C-big h=d6,Cbig,1.0,,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.6764367816091954,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=1.5d6,mean,0.18578892371995823
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5045454545454545,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,10,0-2,0,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7793103448275862,,,,,,,C-big h=1.5d6,Cbig,1.5,,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8203413444792754,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=1.5d6,mean,0.041884360849878156
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8034482758620689,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8303030303030301,,,,,,,R h=d6 total,R,1.0,total,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8430163706025774,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=1.5d6,mean,0.019209334726576266
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.7896551724137929,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8848484848484848,,,,,,,R h=d6 equal,R,1.0,equal,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.774503657262278,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=1.5d6,mean,0.08772204806687567
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7181818181818183,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8363636363636364,,,,,,,R h=1.5d6 total,R,1.5,total,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8367816091954022,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=1.5d6,mean,0.025444096133751353
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8103448275862069,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,30,0-2,0,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8727272727272727,,,,,,,R h=1.5d6 equal,R,1.5,equal,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8126262626262627,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=1.5d6,mean,0.04959944270289096
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7772727272727273,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8606060606060606,,,,,,,D h=d6 total,D,1.0,total,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8454893765238594,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=1.5d6,mean,0.016736328805294336
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.7758620689655172,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.906060606060606,,,,,,,D h=d6 equal,D,1.0,equal,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7694183211424591,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=1.5d6,mean,0.09280738418669458
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.6909090909090909,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8242424242424242,,,,,,,D h=1.5d6 total,D,1.5,total,clean,interior h=1.5d6,max,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8482758620689655,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=1.5d6,mean,0.01394984326018811
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8272727272727273,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=1.5d6,min,
+simspace,n10000_seeds0-2,val,10000,80,0-2,0,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8727272727272727,,,,,,,D h=1.5d6 equal,D,1.5,equal,clean,interior h=1.5d6,max,
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C,region,10,200,,,,,,,0.8625,1.233646999935445,1.9342190500367449,1.0,,,,C,C,,,noise10,all,value,0.0
+simspace,n10000_seed0_noise10,val,10000,20,0,10,exact_weighted,S,region,10,200,,,,,,,0.8755000000000002,1.3768535000053816,1.6015661999745134,1.0,,,,S,S,,,noise10,all,value,-0.013000000000000123
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C-big h=d6,region,10,200,,,,,,,0.7570000000000001,1.9376614999941921,2.177333700069539,1.0,,,,C-big h=d6,Cbig,1.0,,noise10,all,value,0.10549999999999993
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C-big h=1.5d6,region,10,200,,,,,,,0.6035,2.057540999999219,2.4368251500732168,1.0,,,,C-big h=1.5d6,Cbig,1.5,,noise10,all,value,0.259
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=d6 total,region,10,200,,,,,,,0.8070000000000002,2.065358999914224,2.503166199994666,1.0,,,,R h=d6 total,R,1.0,total,noise10,all,value,0.05549999999999988
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=d6 equal,region,10,200,,,,,,,0.8364999999999999,1.6732324999679804,1.755420849968914,1.0,,,,R h=d6 equal,R,1.0,equal,noise10,all,value,0.026000000000000134
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=1.5d6 total,region,10,200,,,,,,,0.7585,1.8376810000404475,1.9878845499249564,1.0,,,,R h=1.5d6 total,R,1.5,total,noise10,all,value,0.10400000000000009
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=1.5d6 equal,region,10,200,,,,,,,0.8545,1.9436209999526,2.5013681000075394,1.0,,,,R h=1.5d6 equal,R,1.5,equal,noise10,all,value,0.008000000000000007
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=d6 total,region,10,200,,,,,,,0.7945,8.985062500016738,9.804822450013262,1.0,,,,D h=d6 total,D,1.0,total,noise10,all,value,0.06800000000000006
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=d6 equal,region,10,200,,,,,,,0.8455000000000001,9.038712500000656,9.613481949952527,1.0,,,,D h=d6 equal,D,1.0,equal,noise10,all,value,0.016999999999999904
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,200,,,,,,,0.737,8.948970999995254,9.39017670008866,1.0,,,,D h=1.5d6 total,D,1.5,total,noise10,all,value,0.12550000000000006
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,200,,,,,,,0.856,9.109190999993189,9.889445450028232,1.0,,,,D h=1.5d6 equal,D,1.5,equal,noise10,all,value,0.006500000000000061
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C,region,10,,,,,,,,0.8257142857142856,,,,,,,C,C,,,noise10,interior h=d6,value,0.0
+simspace,n10000_seed0_noise10,val,10000,20,0,10,exact_weighted,S,region,10,,,,,,,,0.8457142857142856,,,,,,,S,S,,,noise10,interior h=d6,value,-0.020000000000000018
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.712857142857143,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=d6,value,0.11285714285714266
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5342857142857143,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=d6,value,0.29142857142857137
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.762857142857143,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=d6,value,0.06285714285714261
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.7957142857142857,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=d6,value,0.029999999999999916
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7128571428571429,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=d6,value,0.11285714285714277
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8214285714285715,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=d6,value,0.004285714285714115
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7485714285714286,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=d6,value,0.07714285714285707
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.81,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=d6,value,0.01571428571428557
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.6814285714285714,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=d6,value,0.14428571428571424
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8257142857142856,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=d6,value,0.0
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C,region,10,,,,,,,,0.8227272727272728,,,,,,,C,C,,,noise10,interior h=1.5d6,value,0.0
+simspace,n10000_seed0_noise10,val,10000,20,0,10,exact_weighted,S,region,10,,,,,,,,0.85,,,,,,,S,S,,,noise10,interior h=1.5d6,value,-0.027272727272727226
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.75,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=1.5d6,value,0.07272727272727275
+simspace,n10000_seed0_noise10,val,10000,10,0,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5318181818181817,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=1.5d6,value,0.290909090909091
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8227272727272726,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=1.5d6,value,1.1102230246251565e-16
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=1.5d6,value,0.022727272727272707
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.740909090909091,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=1.5d6,value,0.08181818181818179
+simspace,n10000_seed0_noise10,val,10000,30,0,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.7909090909090909,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=1.5d6,value,0.03181818181818186
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7818181818181817,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=1.5d6,value,0.040909090909091006
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8318181818181817,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=1.5d6,value,-0.009090909090908927
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.6818181818181818,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=1.5d6,value,0.14090909090909098
+simspace,n10000_seed0_noise10,val,10000,80,0,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=1.5d6,value,0.022727272727272707
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C,region,10,200,,,,,,,0.866,1.3214260000040667,1.4536511999438062,1.0,,,,C,C,,,noise10,all,value,0.0
+simspace,n10000_seed1_noise10,val,10000,20,1,10,exact_weighted,S,region,10,200,,,,,,,0.865,1.3864434999959485,1.5104714999438327,1.0,,,,S,S,,,noise10,all,value,0.0010000000000000009
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C-big h=d6,region,10,200,,,,,,,0.7794999999999999,1.7897585000241634,2.012221899997257,1.0,,,,C-big h=d6,Cbig,1.0,,noise10,all,value,0.08650000000000013
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C-big h=1.5d6,region,10,200,,,,,,,0.6409999999999999,1.6834779999612692,2.1170524999490676,1.0,,,,C-big h=1.5d6,Cbig,1.5,,noise10,all,value,0.2250000000000001
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=d6 total,region,10,200,,,,,,,0.8075,2.0946825000009994,2.2570597500646272,1.0,,,,R h=d6 total,R,1.0,total,noise10,all,value,0.058499999999999996
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=d6 equal,region,10,200,,,,,,,0.8634999999999999,1.9427690000384246,2.157817899995962,1.0,,,,R h=d6 equal,R,1.0,equal,noise10,all,value,0.0025000000000000577
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=1.5d6 total,region,10,200,,,,,,,0.7510000000000001,1.910627000029308,2.02941674996282,1.0,,,,R h=1.5d6 total,R,1.5,total,noise10,all,value,0.11499999999999988
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=1.5d6 equal,region,10,200,,,,,,,0.8660000000000001,2.140854000060699,2.4467206000110764,1.0,,,,R h=1.5d6 equal,R,1.5,equal,noise10,all,value,-1.1102230246251565e-16
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=d6 total,region,10,200,,,,,,,0.8009999999999999,7.943776499985233,9.621108550015832,1.0,,,,D h=d6 total,D,1.0,total,noise10,all,value,0.06500000000000006
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=d6 equal,region,10,200,,,,,,,0.855,7.864932000018143,9.89854970003421,1.0,,,,D h=d6 equal,D,1.0,equal,noise10,all,value,0.01100000000000001
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,200,,,,,,,0.7465,8.95204350001677,11.436865900020617,1.0,,,,D h=1.5d6 total,D,1.5,total,noise10,all,value,0.11949999999999994
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,200,,,,,,,0.8635,9.211599000025217,11.389524200006912,1.0,,,,D h=1.5d6 equal,D,1.5,equal,noise10,all,value,0.0024999999999999467
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C,region,10,,,,,,,,0.8984126984126984,,,,,,,C,C,,,noise10,interior h=d6,value,0.0
+simspace,n10000_seed1_noise10,val,10000,20,1,10,exact_weighted,S,region,10,,,,,,,,0.8968253968253969,,,,,,,S,S,,,noise10,interior h=d6,value,0.0015873015873015817
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.8206349206349207,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=d6,value,0.07777777777777772
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7571428571428571,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=d6,value,0.14126984126984132
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.853968253968254,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=d6,value,0.0444444444444444
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.9095238095238096,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=d6,value,-0.011111111111111183
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8412698412698412,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=d6,value,0.05714285714285727
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8952380952380952,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=d6,value,0.0031746031746032743
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8507936507936507,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=d6,value,0.04761904761904778
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.9095238095238095,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=d6,value,-0.011111111111111072
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8571428571428571,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=d6,value,0.041269841269841345
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8968253968253969,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=d6,value,0.0015873015873015817
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C,region,10,,,,,,,,0.8878787878787878,,,,,,,C,C,,,noise10,interior h=1.5d6,value,0.0
+simspace,n10000_seed1_noise10,val,10000,20,1,10,exact_weighted,S,region,10,,,,,,,,0.8878787878787878,,,,,,,S,S,,,noise10,interior h=1.5d6,value,0.0
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7727272727272727,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=1.5d6,value,0.11515151515151512
+simspace,n10000_seed1_noise10,val,10000,10,1,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7454545454545455,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=1.5d6,value,0.14242424242424234
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8363636363636364,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=1.5d6,value,0.0515151515151514
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.906060606060606,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=1.5d6,value,-0.018181818181818188
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8212121212121213,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=1.5d6,value,0.06666666666666654
+simspace,n10000_seed1_noise10,val,10000,30,1,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8848484848484849,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=1.5d6,value,0.003030303030302939
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8272727272727273,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=1.5d6,value,0.06060606060606055
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.9030303030303031,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=1.5d6,value,-0.015151515151515249
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8151515151515151,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=1.5d6,value,0.07272727272727275
+simspace,n10000_seed1_noise10,val,10000,80,1,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8727272727272728,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=1.5d6,value,0.015151515151515027
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C,region,10,200,,,,,,,0.8760000000000001,1.3689930000282402,1.5320609000752938,1.0,,,,C,C,,,noise10,all,value,0.0
+simspace,n10000_seed2_noise10,val,10000,20,2,10,exact_weighted,S,region,10,200,,,,,,,0.8795000000000001,1.4262815000165574,1.7741866500387005,1.0,,,,S,S,,,noise10,all,value,-0.0034999999999999476
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C-big h=d6,region,10,200,,,,,,,0.8530000000000001,1.6167469999572859,2.224231049984837,1.0,,,,C-big h=d6,Cbig,1.0,,noise10,all,value,0.02300000000000002
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C-big h=1.5d6,region,10,200,,,,,,,0.7935000000000001,1.6440555000372115,2.362716900023541,1.0,,,,C-big h=1.5d6,Cbig,1.5,,noise10,all,value,0.08250000000000002
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=d6 total,region,10,200,,,,,,,0.8645,2.0707964999928663,2.3452949000386525,1.0,,,,R h=d6 total,R,1.0,total,noise10,all,value,0.011500000000000066
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=d6 equal,region,10,200,,,,,,,0.8880000000000001,1.7453879999607125,2.2382541500178377,1.0,,,,R h=d6 equal,R,1.0,equal,noise10,all,value,-0.01200000000000001
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=1.5d6 total,region,10,200,,,,,,,0.8434999999999999,2.0841694999944593,2.248102899949344,1.0,,,,R h=1.5d6 total,R,1.5,total,noise10,all,value,0.032500000000000195
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=1.5d6 equal,region,10,200,,,,,,,0.8785000000000001,2.089449499976581,2.2515091000684606,1.0,,,,R h=1.5d6 equal,R,1.5,equal,noise10,all,value,-0.0024999999999999467
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=d6 total,region,10,200,,,,,,,0.8615,8.994025999982114,9.384046850027516,1.0,,,,D h=d6 total,D,1.0,total,noise10,all,value,0.014500000000000068
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=d6 equal,region,10,200,,,,,,,0.8805,8.892957499938348,10.359855449979703,1.0,,,,D h=d6 equal,D,1.0,equal,noise10,all,value,-0.0044999999999998375
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,200,,,,,,,0.8565,8.971708499984743,11.20514889996116,1.0,,,,D h=1.5d6 total,D,1.5,total,noise10,all,value,0.019500000000000073
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,200,,,,,,,0.8910000000000002,9.164421499917808,10.914766600080833,1.0,,,,D h=1.5d6 equal,D,1.5,equal,noise10,all,value,-0.015000000000000124
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C,region,10,,,,,,,,0.8090909090909092,,,,,,,C,C,,,noise10,interior h=d6,value,0.0
+simspace,n10000_seed2_noise10,val,10000,20,2,10,exact_weighted,S,region,10,,,,,,,,0.8196969696969696,,,,,,,S,S,,,noise10,interior h=d6,value,-0.010606060606060397
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7530303030303029,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=d6,value,0.056060606060606255
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.690909090909091,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=d6,value,0.11818181818181817
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.7742424242424243,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=d6,value,0.034848484848484906
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8136363636363636,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=d6,value,-0.004545454545454408
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.759090909090909,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=d6,value,0.050000000000000155
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8121212121212121,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=d6,value,-0.003030303030302939
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7575757575757576,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=d6,value,0.051515151515151625
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8015151515151515,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=d6,value,0.00757575757575768
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7893939393939394,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=d6,value,0.01969696969696977
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8242424242424243,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=d6,value,-0.015151515151515138
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C,region,10,,,,,,,,0.813793103448276,,,,,,,C,C,,,noise10,interior h=1.5d6,value,0.0
+simspace,n10000_seed2_noise10,val,10000,20,2,10,exact_weighted,S,region,10,,,,,,,,0.8413793103448275,,,,,,,S,S,,,noise10,interior h=1.5d6,value,-0.027586206896551446
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7896551724137931,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=1.5d6,value,0.024137931034482918
+simspace,n10000_seed2_noise10,val,10000,10,2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7448275862068967,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=1.5d6,value,0.06896551724137934
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.7827586206896552,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=1.5d6,value,0.031034482758620863
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.7758620689655172,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=1.5d6,value,0.03793103448275881
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7758620689655173,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=1.5d6,value,0.037931034482758696
+simspace,n10000_seed2_noise10,val,10000,30,2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8172413793103448,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=1.5d6,value,-0.0034482758620687504
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7827586206896553,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=1.5d6,value,0.03103448275862075
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.7551724137931034,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=1.5d6,value,0.05862068965517264
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.796551724137931,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=1.5d6,value,0.017241379310345084
+simspace,n10000_seed2_noise10,val,10000,80,2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8137931034482757,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=1.5d6,value,3.3306690738754696e-16
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8681666666666666,,,,,,,C,C,,,noise10,all,mean,0.0
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8625,,,,,,,C,C,,,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8760000000000001,,,,,,,C,C,,,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8733333333333334,,,,,,,S,S,,,noise10,all,mean,-0.00516666666666669
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.865,,,,,,,S,S,,,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8795000000000001,,,,,,,S,S,,,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7965,,,,,,,C-big h=d6,Cbig,1.0,,noise10,all,mean,0.0716666666666667
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7570000000000001,,,,,,,C-big h=d6,Cbig,1.0,,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.8530000000000001,,,,,,,C-big h=d6,Cbig,1.0,,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.6793333333333335,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,all,mean,0.18883333333333338
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.6035,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7935000000000001,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8263333333333334,,,,,,,R h=d6 total,R,1.0,total,noise10,all,mean,0.04183333333333331
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8070000000000002,,,,,,,R h=d6 total,R,1.0,total,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8645,,,,,,,R h=d6 total,R,1.0,total,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8626666666666667,,,,,,,R h=d6 equal,R,1.0,equal,noise10,all,mean,0.00550000000000006
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8364999999999999,,,,,,,R h=d6 equal,R,1.0,equal,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8880000000000001,,,,,,,R h=d6 equal,R,1.0,equal,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7843333333333332,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,all,mean,0.08383333333333338
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7510000000000001,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8434999999999999,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8663333333333334,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,all,mean,0.0018333333333333164
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8545,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8785000000000001,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.819,,,,,,,D h=d6 total,D,1.0,total,noise10,all,mean,0.049166666666666727
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7945,,,,,,,D h=d6 total,D,1.0,total,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8615,,,,,,,D h=d6 total,D,1.0,total,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8603333333333333,,,,,,,D h=d6 equal,D,1.0,equal,noise10,all,mean,0.007833333333333359
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8455000000000001,,,,,,,D h=d6 equal,D,1.0,equal,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8805,,,,,,,D h=d6 equal,D,1.0,equal,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7799999999999999,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,all,mean,0.08816666666666668
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.737,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8565,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8701666666666666,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,all,mean,-0.0020000000000000386
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.856,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,all,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8910000000000002,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,all,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8444059644059644,,,,,,,C,C,,,noise10,interior h=d6,mean,0.0
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8090909090909092,,,,,,,C,C,,,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8984126984126984,,,,,,,C,C,,,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8540788840788839,,,,,,,S,S,,,noise10,interior h=d6,mean,-0.009672919672919611
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8196969696969696,,,,,,,S,S,,,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8968253968253969,,,,,,,S,S,,,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7621741221741223,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=d6,mean,0.08223184223184221
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.712857142857143,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.8206349206349207,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.6607792207792208,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=d6,mean,0.1836267436267436
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5342857142857143,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7571428571428571,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.7970226070226071,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=d6,mean,0.047383357383357305
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.762857142857143,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.853968253968254,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8396248196248196,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=d6,mean,0.004781144781144775
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.7957142857142857,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.9095238095238096,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7710726310726311,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=d6,mean,0.0733333333333334
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7128571428571429,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8412698412698412,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.842929292929293,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=d6,mean,0.0014766714766714835
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8121212121212121,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8952380952380952,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7856469456469455,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=d6,mean,0.05875901875901882
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7485714285714286,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8507936507936507,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8403463203463204,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=d6,mean,0.004059644059644059
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8015151515151515,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.9095238095238095,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7759884559884559,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=d6,mean,0.06841750841750845
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.6814285714285714,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8571428571428571,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8489273689273689,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=d6,mean,-0.004521404521404519
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8242424242424243,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8968253968253969,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8414663880181122,,,,,,,C,C,,,noise10,interior h=1.5d6,mean,0.0
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.813793103448276,,,,,,,C,C,,,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C,region,10,,,,,,,,0.8878787878787878,,,,,,,C,C,,,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8597526994078718,,,,,,,S,S,,,noise10,interior h=1.5d6,mean,-0.018286311389759557
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8413793103448275,,,,,,,S,S,,,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,20,0-2,10,exact_weighted,S,region,10,,,,,,,,0.8878787878787878,,,,,,,S,S,,,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7707941483803552,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=1.5d6,mean,0.07067223963775693
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.75,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=d6,region,10,,,,,,,,0.7896551724137931,,,,,,,C-big h=d6,Cbig,1.0,,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.6740334378265413,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=1.5d6,mean,0.1674329501915709
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.5318181818181817,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,10,0-2,10,exact_weighted,C-big h=1.5d6,region,10,,,,,,,,0.7454545454545455,,,,,,,C-big h=1.5d6,Cbig,1.5,,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.813949843260188,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=1.5d6,mean,0.027516544757924127
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.7827586206896552,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 total,region,10,,,,,,,,0.8363636363636364,,,,,,,R h=d6 total,R,1.0,total,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.8273075583420412,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=1.5d6,mean,0.014158829676071108
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.7758620689655172,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=d6 equal,region,10,,,,,,,,0.906060606060606,,,,,,,R h=d6 equal,R,1.0,equal,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.7793277603622432,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=1.5d6,mean,0.06213862765586901
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.740909090909091,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 total,region,10,,,,,,,,0.8212121212121213,,,,,,,R h=1.5d6 total,R,1.5,total,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8309996516893069,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=1.5d6,mean,0.010466736328805348
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.7909090909090909,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,30,0-2,10,exact_weighted,R h=1.5d6 equal,region,10,,,,,,,,0.8848484848484849,,,,,,,R h=1.5d6 equal,R,1.5,equal,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7972831765935213,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=1.5d6,mean,0.04418321142459077
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.7818181818181817,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 total,region,10,,,,,,,,0.8272727272727273,,,,,,,D h=d6 total,D,1.0,total,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.8300069662138627,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=1.5d6,mean,0.011459421804249489
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.7551724137931034,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=d6 equal,region,10,,,,,,,,0.9030303030303031,,,,,,,D h=d6 equal,D,1.0,equal,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.7645071403692093,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=1.5d6,mean,0.07695924764890294
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.6818181818181818,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 total,region,10,,,,,,,,0.8151515151515151,,,,,,,D h=1.5d6 total,D,1.5,total,noise10,interior h=1.5d6,max,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8288401253918495,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=1.5d6,mean,0.012626262626262688
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=1.5d6,min,
+simspace,n10000_seeds0-2_noise10,val,10000,80,0-2,10,exact_weighted_best_turn,D h=1.5d6 equal,region,10,,,,,,,,0.8727272727272728,,,,,,,D h=1.5d6 equal,D,1.5,equal,noise10,interior h=1.5d6,max,

@@ -7,17 +7,19 @@
   5. exact        Yash: exact search (the answer key)
   6. team         Yash: everyone's results in one table, plus plots
   7. comparison   Sai: LSH vs k-means, k-d tree, HNSW, FAISS
+  8. hexagon      the hexagon tray: arrangement test, region matching, cost, fast search
 
 Examples
   python run_all.py --folder /content/drive/MyDrive/project
   python run_all.py --folder ./project --steps minhash lsh
+  python run_all.py --folder ./project --steps hexagon
 """
 import argparse
 import os
 import sys
 import time
 
-STEPS = ['tissues', 'splits', 'minhash', 'lsh', 'exact', 'team', 'comparison']
+STEPS = ['tissues', 'splits', 'minhash', 'lsh', 'exact', 'team', 'comparison', 'hexagon']
 
 
 def main():
@@ -71,6 +73,9 @@ def main():
         elif step == 'comparison':
             from sketchsearch import comparison
             comparison.run()
+        elif step == 'hexagon':
+            from sketchsearch import hexagon
+            hexagon.run()
         print(f'{step} took {time.perf_counter() - start:.1f} s')
 
 

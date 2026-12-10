@@ -125,10 +125,23 @@ In Google Colab, `run_all.ipynb` mounts Google Drive and runs the same command. 
 | `exact` | `sketchsearch/exact.py` | exact search results, used as the answer key for every other method |
 | `team` | `sketchsearch/exact.py` | one combined results table and summary plots |
 | `comparison` | `sketchsearch/comparison.py` | LSH compared with k-means, k-d tree, HNSW and FAISS |
+| `hexagon` | `sketchsearch/hexagon.py` | the hexagon tray: arrangement test, region matching, cost and fast search, in `results/synthetic/hexagon/` |
 
 Steps always run in this order. Steps that create data skip anything that already exists, so dataset folders, splits and signature files are never overwritten.
 
 **Settings.** `sketchsearch/config.py` defines the project folder, the data source (`'synthetic'` or `'real'`) and the split (`'val'` or `'test'`). These can also be set with the `run_all.py` flags. All other settings are at the top of each module. Every setting was chosen on the validation queries only. The test split is meant to be run once, at the end.
+
+## Hexagon tray
+
+A neighborhood profile records how many cells of each type are near a cell, but not where they are. The `hexagon` module, `sketchsearch/hexagon.py`, adds profiles that keep the arrangement: for every cell, a tray of 19 hexagon cups in three rings is laid around it, sized by the distance to its 6th nearest cell, and the cell types are counted in each cup. The main description, *Rings with direction*, keeps the six cups of ring 1 apart and is compared at the tray's six turns with weighted Jaccard similarity. On test neighborhoods built so that counts alone cannot tell layouts apart, it picks the right layout for 0.739 of the 10 best matches, against 0.331 for counting.
+
+It runs as one more step of `run_all.py`. The arrangement test needs no data and runs in under a minute; region matching, cost and the fast search use the simulated tissues, and parts whose data is missing are skipped:
+
+```bash
+python run_all.py --folder /path/to/project --steps hexagon
+```
+
+See [hexagon/README.md](hexagon/README.md) for each part, the numbers it should print and the saved results behind the report, and the [hexagon tray tutorial](https://sketchsearch.readthedocs.io/en/latest/notebooks/tutorials/hexagon.html) for a walk-through.
 
 ## Validation
 
@@ -136,7 +149,7 @@ On the `n1000_seed0` dataset (validation split), the package reproduces the resu
 
 ## Documentation
 
-Tutorials and full documentation are available at https://sketchsearch.readthedocs.io. The tutorials comprise a quick start on simulated data and three applications to published CODEX data: the mouse spleen (Goltsev et al., 2018), colorectal cancer (Schürch et al., 2020) and the human tonsil (Tan et al., 2025). To build the documentation locally:
+Tutorials and full documentation are available at https://sketchsearch.readthedocs.io. The tutorials comprise a quick start on simulated data and three applications to published CODEX data: the mouse spleen (Goltsev et al., 2018), colorectal cancer (Schürch et al., 2020) and the human tonsil (Tan et al., 2025), and a tutorial on the hexagon tray. To build the documentation locally:
 
 ```bash
 pip install -r docs/requirements.txt

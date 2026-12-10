@@ -9,6 +9,7 @@ Modules:
     minhash     weighted and binary MinHash signatures and signature scans
     lsh         the LSH index
     comparison  LSH compared with k-means, k-d tree, HNSW and FAISS
+    hexagon     the hexagon tray: profiles that keep where the cell types are around a cell
     cli         the sketchsearch command for searching your own data
 
 To run the whole project:  python run_all.py --folder <project folder>
