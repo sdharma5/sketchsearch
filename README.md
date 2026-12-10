@@ -104,7 +104,7 @@ One row per query and rank, with the columns `query_id`, `query_sample`, `rank`,
 
 ## Reproducing the project experiments
 
-The full study runs with `run_all.py`, which requires a clone of the repository:
+The full study runs with `run_all.py`, which requires a clone of the repository. [reproduce/README.md](reproduce/README.md) is the step-by-step guide to rerunning everything, the main study, the hexagon tray and the tutorials, with the saved results kept in the repository:
 
 ```bash
 git clone https://github.com/sdharma5/sketchsearch.git
@@ -141,7 +141,7 @@ It runs as one more step of `run_all.py`. The arrangement test needs no data and
 python run_all.py --folder /path/to/project --steps hexagon
 ```
 
-See [hexagon/README.md](hexagon/README.md) for each part, the numbers it should print and the saved results behind the report, and the [hexagon tray tutorial](https://sketchsearch.readthedocs.io/en/latest/notebooks/tutorials/hexagon.html) for a walk-through.
+See [reproduce/README.md](reproduce/README.md) for each part, the numbers it should print and the saved results behind the report, and the [hexagon tray tutorial](https://sketchsearch.readthedocs.io/en/latest/notebooks/tutorials/hexagon.html) for a walk-through.
 
 ## Validation
 

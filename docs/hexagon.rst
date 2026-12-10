@@ -80,4 +80,4 @@ One part at a time, from Python:
    hexagon.arrangement_test(wrong=10)      # 10% wrong labels
    hexagon.plot_arrangement_test()         # the figure above
 
-Results go to ``results/synthetic/hexagon/`` in the project folder. The :doc:`hexagon tray tutorial <notebooks/tutorials/hexagon>` walks through the arrangement test, and ``hexagon/README.md`` lists every part, the numbers it should print and the saved results behind the report.
+Results go to ``results/synthetic/hexagon/`` in the project folder. The :doc:`hexagon tray tutorial <notebooks/tutorials/hexagon>` walks through the arrangement test, and ``reproduce/README.md`` lists every part, the numbers it should print and the saved results behind the report.

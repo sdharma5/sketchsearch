@@ -10,3 +10,6 @@ figures/
 docs/_build/
 !docs/notebooks/tutorials/data/
 docs/notebooks/tutorials/codex_data/
+# saved results kept in the repository
+!reproduce/results/
+!reproduce/results/**/figures/
