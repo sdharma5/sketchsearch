@@ -1,50 +1,50 @@
 Arrangement test with 10 cell types
-A cells: type 0, in the known layout. Every other cell: one of the types 1-9 at random, equal chances (seed 1010).
-Test neighborhoods built in memory (seeds 0, 1, 2), cup size d6, equal say per ring.
+Type-A cells: type 0, in the known layout. Every other cell: one of the types 1-9 at random, equal chances (seed 1010).
+Test neighborhoods built in memory (seeds 0, 1, 2), bin size d6, equal weight per ring.
 
-seed 0: 1800 neighborhoods, 563935 cells, 15000 A cells; cells per type: 15000 61099 61052 60886 60810 61093 60826 61033 61386 60750
-        library 1080 neighborhoods; 360 practice and 360 final-test queries
-seed 1: 1800 neighborhoods, 564817 cells, 15000 A cells; cells per type: 15000 60957 61122 61105 61358 61066 61299 60753 60877 61280
-        library 1080 neighborhoods; 360 practice and 360 final-test queries
-seed 2: 1800 neighborhoods, 563072 cells, 15000 A cells; cells per type: 15000 61526 60970 60249 60549 61022 61068 60839 61144 60705
-        library 1080 neighborhoods; 360 practice and 360 final-test queries
+seed 0: 1800 neighborhoods, 563935 cells, 15000 type-A cells; cells per type: 15000 61099 61052 60886 60810 61093 60826 61033 61386 60750
+        index 1080 neighborhoods; 360 validation and 360 test queries
+seed 1: 1800 neighborhoods, 564817 cells, 15000 type-A cells; cells per type: 15000 60957 61122 61105 61358 61066 61299 60753 60877 61280
+        index 1080 neighborhoods; 360 validation and 360 test queries
+seed 2: 1800 neighborhoods, 563072 cells, 15000 type-A cells; cells per type: 15000 61526 60970 60249 60549 61022 61068 60839 61144 60705
+        index 1080 neighborhoods; 360 validation and 360 test queries
 
-FINAL-TEST QUERIES: same-layout share of the 10 best matches (mean of seeds; [lowest, highest seed])
-  description            overall                core     halves   mixed      5 A      8 A      12 A    
-  Counting               0.3309 [0.3219, 0.3371]  0.3348   0.3244   0.3335     0.3292   0.3326   0.3309
-  Shells                 0.7041 [0.7007, 0.7062]  0.9959   0.6007   0.5155     0.7361   0.6948   0.6812
-  Counting-big           0.3333 [0.3294, 0.3359]  0.3322   0.3331   0.3344     0.3340   0.3329   0.3329
-  Counting-big 1.5d6     0.3374 [0.3344, 0.3396]  0.3551   0.3272   0.3299     0.3403   0.3408   0.3311
-  Rings d6 every cell    0.5365 [0.5244, 0.5444]  0.7939   0.4371   0.3786     0.6042   0.5393   0.4662
-  Rings                  0.6808 [0.6647, 0.6903]  0.9831   0.5700   0.4894     0.7189   0.6900   0.6336
-  Rings 1.5d6 every cell 0.5919 [0.5735, 0.6036]  0.8617   0.4771   0.4371     0.5792   0.6169   0.5797
-  Rings 1.5d6 equal say  0.6219 [0.6172, 0.6256]  0.8878   0.5164   0.4617     0.6039   0.6469   0.6150
-  Direction d6 every cell 0.6586 [0.6507, 0.6718]  0.8410   0.6548   0.4800     0.6718   0.6616   0.6424
-  Rings with direction   0.7385 [0.7167, 0.7556]  0.9811   0.6533   0.5811     0.7489   0.7456   0.7211
-  Direction 1.5d6 every cell 0.5889 [0.5701, 0.6029]  0.8507   0.4501   0.4658     0.5643   0.6167   0.5857
-  Direction 1.5d6 equal say 0.6194 [0.6169, 0.6211]  0.8719   0.4964   0.4897     0.6031   0.6500   0.6050
+TEST QUERIES: layout agreement of the 10 best matches (mean of seeds; [lowest, highest seed])
+  profile                            overall                core     halves   mixed      5 A      8 A      12 A    
+  Counting                           0.3309 [0.3219, 0.3371]  0.3348   0.3244   0.3335     0.3292   0.3326   0.3309
+  Shells                             0.7041 [0.7007, 0.7062]  0.9959   0.6007   0.5155     0.7361   0.6948   0.6812
+  Counting-big                       0.3333 [0.3294, 0.3359]  0.3322   0.3331   0.3344     0.3340   0.3329   0.3329
+  Counting-big 1.5d6                 0.3374 [0.3344, 0.3396]  0.3551   0.3272   0.3299     0.3403   0.3408   0.3311
+  Rings d6 by cell                   0.5365 [0.5244, 0.5444]  0.7939   0.4371   0.3786     0.6042   0.5393   0.4662
+  Rings                              0.6808 [0.6647, 0.6903]  0.9831   0.5700   0.4894     0.7189   0.6900   0.6336
+  Rings 1.5d6 by cell                0.5919 [0.5735, 0.6036]  0.8617   0.4771   0.4371     0.5792   0.6169   0.5797
+  Rings 1.5d6 by ring                0.6219 [0.6172, 0.6256]  0.8878   0.5164   0.4617     0.6039   0.6469   0.6150
+  Rings with direction d6 by cell    0.6586 [0.6507, 0.6718]  0.8410   0.6548   0.4800     0.6718   0.6616   0.6424
+  Rings with direction               0.7385 [0.7167, 0.7556]  0.9811   0.6533   0.5811     0.7489   0.7456   0.7211
+  Rings with direction 1.5d6 by cell 0.5889 [0.5701, 0.6029]  0.8507   0.4501   0.4658     0.5643   0.6167   0.5857
+  Rings with direction 1.5d6 by ring 0.6194 [0.6169, 0.6211]  0.8719   0.4964   0.4897     0.6031   0.6500   0.6050
   gains over the baseline:
-    Shells                 0.7041 - 0.3309 (Counting) = +0.3731
-    Rings                  0.6808 - 0.3333 (Counting-big) = +0.3476
-    Rings with direction   0.7385 - 0.3333 (Counting-big) = +0.4053
+    Shells                             0.7041 - 0.3309 (Counting) = +0.3731
+    Rings                              0.6808 - 0.3333 (Counting-big) = +0.3476
+    Rings with direction               0.7385 - 0.3333 (Counting-big) = +0.4053
 
-PRACTICE QUERIES: same-layout share of the 10 best matches (mean of seeds; [lowest, highest seed])
-  description            overall                core     halves   mixed      5 A      8 A      12 A    
-  Counting               0.3301 [0.3239, 0.3373]  0.3196   0.3405   0.3303     0.3230   0.3372   0.3302
-  Shells                 0.7073 [0.6969, 0.7154]  0.9969   0.6079   0.5173     0.7406   0.6973   0.6842
-  Counting-big           0.3361 [0.3334, 0.3378]  0.3498   0.3285   0.3300     0.3365   0.3398   0.3320
-  Counting-big 1.5d6     0.3361 [0.3333, 0.3375]  0.3586   0.3267   0.3231     0.3342   0.3422   0.3319
-  Rings d6 every cell    0.5372 [0.5293, 0.5489]  0.7871   0.4496   0.3749     0.6024   0.5455   0.4637
-  Rings                  0.6828 [0.6778, 0.6858]  0.9722   0.5681   0.5081     0.7217   0.6953   0.6314
-  Rings 1.5d6 every cell 0.5948 [0.5900, 0.5976]  0.8625   0.4814   0.4404     0.5806   0.6168   0.5869
-  Rings 1.5d6 equal say  0.6224 [0.6133, 0.6281]  0.8872   0.4994   0.4806     0.6081   0.6406   0.6186
-  Direction d6 every cell 0.6487 [0.6405, 0.6562]  0.8439   0.6429   0.4592     0.6568   0.6712   0.6181
-  Rings with direction   0.7437 [0.7389, 0.7494]  0.9847   0.6494   0.5969     0.7547   0.7589   0.7175
-  Direction 1.5d6 every cell 0.5842 [0.5774, 0.5941]  0.8563   0.4438   0.4525     0.5441   0.6185   0.5900
-  Direction 1.5d6 equal say 0.6182 [0.6089, 0.6242]  0.8819   0.4792   0.4936     0.6031   0.6511   0.6006
+VALIDATION QUERIES: layout agreement of the 10 best matches (mean of seeds; [lowest, highest seed])
+  profile                            overall                core     halves   mixed      5 A      8 A      12 A    
+  Counting                           0.3301 [0.3239, 0.3373]  0.3196   0.3405   0.3303     0.3230   0.3372   0.3302
+  Shells                             0.7073 [0.6969, 0.7154]  0.9969   0.6079   0.5173     0.7406   0.6973   0.6842
+  Counting-big                       0.3361 [0.3334, 0.3378]  0.3498   0.3285   0.3300     0.3365   0.3398   0.3320
+  Counting-big 1.5d6                 0.3361 [0.3333, 0.3375]  0.3586   0.3267   0.3231     0.3342   0.3422   0.3319
+  Rings d6 by cell                   0.5372 [0.5293, 0.5489]  0.7871   0.4496   0.3749     0.6024   0.5455   0.4637
+  Rings                              0.6828 [0.6778, 0.6858]  0.9722   0.5681   0.5081     0.7217   0.6953   0.6314
+  Rings 1.5d6 by cell                0.5948 [0.5900, 0.5976]  0.8625   0.4814   0.4404     0.5806   0.6168   0.5869
+  Rings 1.5d6 by ring                0.6224 [0.6133, 0.6281]  0.8872   0.4994   0.4806     0.6081   0.6406   0.6186
+  Rings with direction d6 by cell    0.6487 [0.6405, 0.6562]  0.8439   0.6429   0.4592     0.6568   0.6712   0.6181
+  Rings with direction               0.7437 [0.7389, 0.7494]  0.9847   0.6494   0.5969     0.7547   0.7589   0.7175
+  Rings with direction 1.5d6 by cell 0.5842 [0.5774, 0.5941]  0.8563   0.4438   0.4525     0.5441   0.6185   0.5900
+  Rings with direction 1.5d6 by ring 0.6182 [0.6089, 0.6242]  0.8819   0.4792   0.4936     0.6031   0.6511   0.6006
   gains over the baseline:
-    Shells                 0.7073 - 0.3301 (Counting) = +0.3772
-    Rings                  0.6828 - 0.3361 (Counting-big) = +0.3467
-    Rings with direction   0.7437 - 0.3361 (Counting-big) = +0.4076
+    Shells                             0.7073 - 0.3301 (Counting) = +0.3772
+    Rings                              0.6828 - 0.3361 (Counting-big) = +0.3467
+    Rings with direction               0.7437 - 0.3361 (Counting-big) = +0.4076
 
-Run time: 9.5 s
+Run time: 9.2 s

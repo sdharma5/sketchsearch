@@ -1,13 +1,13 @@
 # Reproducing the results
 
-This folder is the one place to start when rerunning anything in the project: the main study (`run_all.py`), the hexagon tray, and the five tutorials. `results/` holds the saved results that are kept in the repository: those of the hexagon tray, which the report quotes. The results of the other steps are made by `run_all.py` in your project folder. The tutorials keep their results in their saved outputs, in `docs/notebooks/tutorials/`.
+This folder is the one place to start when rerunning anything in the project: the main study (`run_all.py`), the hexagonal ring profiles, and the five tutorials. `results/` holds the saved results that are kept in the repository: those of the hexagonal ring profiles, which the report quotes. The results of the other steps are made by `run_all.py` in your project folder. The tutorials keep their results in their saved outputs, in `docs/notebooks/tutorials/`.
 
 This README covers:
 1. Setup
 2. The main study, step by step
-3. The hexagon tray
+3. Hexagonal ring profiles
 4. The tutorials
-5. Where each number in the hexagon part of the report comes from
+5. Where each number in the hexagonal ring profiles section of the report comes from
 
 ```
 reproduce/
@@ -25,7 +25,7 @@ git clone https://github.com/sdharma5/sketchsearch.git
 cd sketchsearch
 pip install -r requirements.txt
 pip install simspace            # only for the tissues step
-pip install faiss-cpu hnswlib   # optional: FAISS and HNSW in the comparison, the hexagon fast search
+pip install faiss-cpu hnswlib   # optional: FAISS and HNSW in the comparison and the hexagonal fast search
 ```
 
 Everything runs in a *project folder* that holds `data/` and `results/`. Pass it to `run_all.py` with `--folder`, or set `SKETCHSEARCH_FOLDER`. In Google Colab, `run_all.ipynb` mounts Google Drive and runs the same command. Every setting was chosen on the validation queries (`--split val`, the default). The test split is meant to be run once, at the end, with `--split test`.
@@ -61,27 +61,27 @@ Steps always run in this order. Steps that create data skip anything that alread
 - LSH is several times faster than exact search but uses more memory,
 - standard indexes such as the k-d tree return exact answers several times faster than exact search, because weighted Jaccard is a decreasing function of L1 distance when every profile sums to 1.
 
-## 3. The hexagon tray
+## 3. Hexagonal ring profiles
 
-The hexagon tray describes a neighborhood by where its cell types are, not only by how many there are. For every cell, a tray of 19 hexagon cups in three rings is laid around it, sized by the cell's distance to its 6th nearest cell (d6), and the cell types are counted in each cup. The method is on the [documentation page](https://sketchsearch.readthedocs.io/en/latest/hexagon.html), and the code is `sketchsearch/hexagon.py`.
+Hexagonal ring profiles record where the cell types lie around a cell, not only how many of each there are. Each cell is surrounded by a hexagonal grid of 19 bins in three rings, with bin size set by its distance to its 6th nearest neighbor (d6), and the cell types are counted in each bin. The method is described on the [documentation page](https://sketchsearch.readthedocs.io/en/latest/hexagon.html), and the code is `sketchsearch/hexagon.py`. Five profile types are compared; the names are those used in the report:
 
-| Name in the report | Name in the code and result files | Numbers per profile | What it counts |
+| profile type | code name | length | counts |
 |---|---|---|---|
-| Counting | `C` | 10 | each type among the 25 nearest cells |
-| Shells | `S` | 20 | each type among the nearest 8 cells, and among the next 17 |
-| Counting-big | `C-big h=d6` | 10 | each type over all cells in the tray (about 92), no rings |
-| Rings | `R h=d6 equal` | 30 | each type in ring 0, ring 1 and ring 2 |
-| Rings with direction | `D h=d6 equal` | 80 | ring 0, each of the 6 cups of ring 1, and ring 2 |
+| Counting | `C` | 10 | each cell type among the 25 nearest neighbors (the standard profile) |
+| Shells | `S` | 20 | each cell type among the 8 nearest neighbors, and among the next 17 |
+| Counting-big | `C-big h=d6` | 10 | each cell type over all bins of the grid (about 92 cells), without separating the rings |
+| Rings | `R h=d6 equal` | 30 | each cell type in ring 0, ring 1 and ring 2 |
+| Rings with direction | `D h=d6 equal` | 80 | each cell type in ring 0, in each of the 6 bins of ring 1, and in ring 2 |
 
-`h=d6` is the cup size and `equal` means each ring makes up one third of the profile. The other two settings that were tested are cup size `1.5d6` and `total` (every cell counts the same).
+`h=d6` is the bin size, and `equal` means each ring is weighted equally. The two alternatives that were tested are bin size `1.5d6` and `total`, which weights every cell equally ("by cell" in the printed tables).
 
-Everything at once, skipping the parts whose data is missing:
+Every part at once, skipping those whose data is missing:
 
 ```bash
 python run_all.py --folder /path/to/project --steps hexagon
 ```
 
-Or one part at a time. The module reads the project folder when it is imported, so set it first:
+Single parts from Python. The module reads the project folder when it is imported, so set it first:
 
 ```python
 import os
@@ -89,44 +89,46 @@ os.environ['SKETCHSEARCH_FOLDER'] = '/path/to/project'
 from sketchsearch import hexagon
 ```
 
-Times are rough, on one CPU thread. Each part prints what it does and saves the same text in a `.txt` file. The numbers after "check" are what you should see, and match the files in `results/synthetic/hexagon/`.
+Each part prints its results and saves the same text in a `.txt` file in `results/synthetic/hexagon/`. Times are approximate, on one CPU thread. The values after "check" should match the saved files in `reproduce/results/synthetic/hexagon/`.
 
-**Step 1. Arrangement test (main result). No data needed.** `hexagon.arrangement_test()`
+**Step 1. Arrangement test. No data needed.** `hexagon.arrangement_test()`
+- Builds 3 seeds × 1,800 synthetic test neighborhoods: 3 layouts (core, halves, mixed) × 5, 8 or 12 type-A cells × 200. Each seed's neighborhoods are split into an index of 1,080, 360 validation queries and 360 test queries. Every cell that is not type A has one of the 9 other cell types, chosen at random.
+- Scores each query against the index by exact search and reports layout agreement: the fraction of the 10 best matches with the query's layout.
 - Writes `arrangement_types10.txt` and `arrangement_types10_per_query.csv`. About 10 s.
-- Builds 3 seeds × 1,800 test neighborhoods: 9 kinds (3 layouts × 5, 8 or 12 A cells) × 200, split into 120 library, 40 practice and 40 final-test neighborhoods per kind. Every non-A cell gets one of 9 other types at random. Each of the 360 final-test queries is scored against the 1,080 library neighborhoods, by exact search.
-- Check, under FINAL-TEST QUERIES: Counting 0.3309, Shells 0.7041, Counting-big 0.3333, Rings 0.6808, Rings with direction 0.7385.
+- Check, under TEST QUERIES: Counting 0.3309, Shells 0.7041, Counting-big 0.3333, Rings 0.6808, Rings with direction 0.7385.
 
-**Step 2. Wrong labels. No data needed.** `hexagon.arrangement_test(wrong=10)`
-- 10% of the cell labels get another type at random. Writes `arrangement_types10_wrong10.txt`. About 10 s.
-- Check, FINAL-TEST: Shells 0.6729, Rings with direction 0.6560.
+**Step 2. Label noise. No data needed.** `hexagon.arrangement_test(wrong=10)`
+- Replaces 10% of the cell labels with another type at random. Writes `arrangement_types10_wrong10.txt`. About 10 s.
+- Check, TEST QUERIES: Shells 0.6729, Rings with direction 0.6560.
 
-**Step 3. Cup size and ring weighting. No data needed.** `hexagon.arrangement_test(all_settings=True)`
-- Also scores cup size 1.5 × d6 and "every cell counts the same". Writes `arrangement_types10_all.txt`. About 20 s.
-- Check, PRACTICE QUERIES: Rings with direction 0.7437; Direction d6 every cell 0.6487; Direction 1.5d6 every cell 0.5842.
+**Step 3. Bin size and ring weighting. No data needed.** `hexagon.arrangement_test(all_settings=True)`
+- Also scores bin size 1.5 × d6 and the weighting by cell. Writes `arrangement_types10_all.txt`. About 20 s.
+- Check, VALIDATION QUERIES: Rings with direction 0.7437; Rings with direction d6 by cell 0.6487; Rings with direction 1.5d6 by cell 0.5842.
 
 **Step 4. Fast search on the test neighborhoods. No data needed, needs faiss.** `hexagon.arrangement_test(fast=True)`
-- Writes `arrangement_types10_fast.txt`. About 15 s.
-- Check, last lines: same top 10 as exact 0.9939; same-layout share exact 0.7437, fast 0.7437.
+- Also runs the fast search for Rings with direction on the validation queries. Writes `arrangement_types10_fast.txt`. About 15 s.
+- Check, last lines: recall (by score) 0.9939; layout agreement exact 0.7437, fast 0.7437.
 
 **Step 5. Figure. Needs step 1.** `hexagon.plot_arrangement_test()`
-- Writes `figures/arrangement_test_types10.png`, the bar chart in the report.
+- Writes `figures/arrangement_test_types10.png`, the layout-agreement figure of the report.
 
-**Step 6. Region matching. Needs the 10K datasets, clean and `_noise10`.** `hexagon.region_test()`
+**Step 6. Region agreement. Needs the 10K datasets, clean and `_noise10`.** `hexagon.region_test()`
 - Writes `simspace_val.txt` and `.csv`. About 1–2 min.
 - Check, "all val queries", clean: C 0.8767, S 0.8833, C-big h=d6 0.7953, R h=d6 equal 0.8808, D h=d6 equal 0.8792.
 
-**Step 7. Size and speed. Needs `n10000_seed0`.** `hexagon.cost()`
+**Step 7. Size and query time. Needs `n10000_seed0`.** `hexagon.cost()`
 - Writes `cost_val.txt` and `.csv`. About 30 s.
-- Check: bytes per profile C 10, S 20, C-big 80, R 240, D 640. The times depend on the machine.
+- Check: bytes per profile C 10, S 20, C-big 80, R 240, D 640. Times depend on the machine.
 
 **Step 8. Fast search at 10,000 and 100,000 neighborhoods. Needs the 10K and 100K datasets and faiss.** `hexagon.fast_search()`
 - Writes `fast_search.txt` and `.csv`. About 5–10 min.
-- Check: share of the exact top 10 found ("recall") 0.9935, 0.9910, 0.9935 at 10K and 0.9920, 0.9885, 0.9905 at 100K; shortlist about 150 at 10K and 210 at 100K. The speed-up depends on the machine.
+- Check: recall (by score) 0.9935, 0.9910, 0.9935 at 10K and 0.9920, 0.9885, 0.9905 at 100K; about 150 candidates per query at 10K and 210 at 100K. The speed-up depends on the machine.
 
 **Optional check.** `hexagon.check()`
-- Checks the test neighborhoods of every seed (exactly k A cells among the 25 nearest and none outside, no ties, the same counts for every layout, every cell needed inside the tray) and the descriptions (Shells adds up to Counting, the ring-1 cups add up to ring 1, every profile sums to 1, a 60-degree turn leaves Rings with direction unchanged).
-- With the 10K tissues, it also works out the cell spacing again (a = 1.4723) and checks the descriptions on them.
-- Writes `checks.txt` and ends with "All checks passed."
+- Checks the test neighborhoods of every seed: exactly k type-A cells among the 25 nearest neighbors and none outside them, no ties, the same composition for every layout, and every cell needed inside the grid.
+- Checks the profile types: Shells adds up to Counting, the ring-1 bins add up to ring 1, every profile sums to 1, and a 60-degree rotation leaves Rings with direction unchanged.
+- With the 10K tissues, it also recomputes the cell spacing of the test neighborhoods (a = 1.4723) and checks the profile types on the tissues.
+- Writes `checks.txt`, which ends with "All checks passed."
 
 ## 4. The tutorials
 
@@ -138,21 +140,23 @@ The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their out
 | `mouse_spleen.ipynb` | Goltsev et al. (2018), three BALB/c spleens, via CytoCommunity (about 1.4 MB); 245,280 cells, 27 cell types | 1,000 queries from BALBc-1; compartment agreement 0.751. Method table: k-d tree recall 0.998, LSH 0.973, k-means 0.994, each with agreement 0.749 to 0.751 |
 | `colorectal_cancer.ipynb` | Schürch et al. (2020), via TissueSchematics (about 67 MB); 247,089 cells, 28 cell types, 127 spots, 35 patients | 1,000 queries from patient 1 against the cohort; CN agreement 0.699. Method table: k-d tree recall 0.998, LSH 0.939 |
 | `human_tonsil.ipynb` | Tan et al. (2025), SPACEc example (about 2.5 MB); 2,000 cells, 13 cell types | 1,000 queries from the healthy tonsil against tonsillitis; agreement 0.931; agreement by number of neighbors (5 to 50) |
-| `hexagon.ipynb` | none: the test neighborhoods are built in memory | the arrangement test of section 3, steps 1 and 2: same-layout share 0.739 for Rings with direction against 0.331 for Counting; 0.656 against 0.673 for Shells with 10% wrong labels |
+| `hexagon.ipynb` | none: the test neighborhoods are built in memory | steps 1 and 2 of section 3: layout agreement 0.739 for Rings with direction against 0.331 for Counting; 0.656 against 0.673 for Shells with 10% wrong labels |
 
 The CODEX tutorials shuffle the rows before assigning cell IDs, with a fixed seed, so that tied matches do not depend on the order of the published files. Rerunning them gives the same matches.
 
-## 5. Where each number in the hexagon part of the report comes from
+## 5. Where each number in the hexagonal ring profiles section of the report comes from
 
-| Report number | File in `results/synthetic/hexagon/` |
+The report uses some older terms: *same-layout share* for layout agreement, *library* for the index, *practice* and *final-test* queries for the validation and test queries, *cups* for bins and *turns* for rotations.
+
+| number in the report | file in `results/synthetic/hexagon/` |
 |---|---|
-| Same-layout share: 0.739 (Rings with direction), 0.704 (Shells), 0.681 (Rings), 0.333 (Counting-big), 0.331 (Counting), and by layout | `arrangement_types10.txt` |
-| 10% wrong labels (0.656 vs 0.673 for Shells) | `arrangement_types10_wrong10.txt` |
-| Cup size and ring weighting (0.744 vs 0.649, and as low as 0.584 with bigger cups) | `arrangement_types10_all.txt` (practice queries) |
-| Fast search on the test neighborhoods (99.4%, same-layout share unchanged at 0.744) | `arrangement_types10_fast.txt` |
-| Region matching (Counting 0.877, Rings with direction 0.879) | `simspace_val.txt` |
-| Size and exact query time (640 vs 10 bytes; 16.1 vs 1.2 ms) | `timings_laptop/cost_val.csv` |
+| Layout agreement: 0.739 (Rings with direction), 0.704 (Shells), 0.681 (Rings), 0.333 (Counting-big), 0.331 (Counting), and by layout | `arrangement_types10.txt` |
+| 10% wrong labels (0.656 against 0.673 for Shells) | `arrangement_types10_wrong10.txt` |
+| Bin size and ring weighting (0.744 against 0.649, and as low as 0.584 with larger bins) | `arrangement_types10_all.txt` (validation queries) |
+| Fast search on the test neighborhoods (99.4%, layout agreement unchanged at 0.744) | `arrangement_types10_fast.txt` |
+| Region agreement (Counting 0.877, Rings with direction 0.879) | `simspace_val.txt` |
+| Size and exact query time (640 against 10 bytes; 16.1 against 1.2 ms) | `timings_laptop/cost_val.csv` |
 | Fast search at 100,000 (99.0% of the exact top 10, on average 119 times faster) | `timings_laptop/fast_search.csv` (setting 2) |
 | The figure | `figures/arrangement_test_types10.png` |
 
-The `arrangement_*` files and the figure were made with `sketchsearch/hexagon.py`. `simspace_val.*` and `timings_laptop/` were made with the original hexagon scripts, which the module replaces and reproduces exactly (same per-query results). Running `cost()` and `fast_search()` again gives the same sizes, shares and scores, but the times depend on the machine.
+The `arrangement_*` files and the figure were made with `sketchsearch/hexagon.py`. `simspace_val.*` and `timings_laptop/` were made with the original hexagon scripts, which the module replaces and reproduces exactly (the same values for every query), so they still use the older terms. Running `cost()` and `fast_search()` again gives the same sizes, recall and agreement, but the times depend on the machine.
