@@ -51,15 +51,14 @@ Steps always run in this order. Steps that create data skip anything that alread
 | `hexagon` | `sketchsearch/hexagon.py` | nothing for the arrangement test; `tissues` and `splits` for the rest | `results/synthetic/hexagon/`, see section 3 |
 
 **Checks.**
-- On the `n1000_seed0` dataset (validation split), the package reproduces the results saved from the team's original notebooks exactly. The signatures, exact answer keys, LSH results and all signature-scan results match on every query.
+- On the `n1000_seed0` dataset (validation split), the package reproduces the results saved from the team's original notebooks exactly. The signatures, exact answer keys, LSH results and all weighted MinHash scan results match on every query.
 - A method graded against itself gets recall 1 and loss 0, which checks the grading code.
 - Timings depend on the machine.
 
 **What you should see.** With 10 cell types and 25-cell neighborhoods:
-- exact search is already fast,
-- the weighted MinHash signature scan is slower than exact search and less accurate (a 64-value signature is larger than the profile it summarizes),
-- LSH is several times faster than exact search but uses more memory,
-- standard indexes such as the k-d tree return exact answers several times faster than exact search, because weighted Jaccard is a decreasing function of L1 distance when every profile sums to 1.
+- the weighted MinHash scan is slower than exact search, less accurate and uses more memory (a 64-value signature is larger than the 10-value profile it summarizes),
+- LSH is several times faster than exact search but uses much more memory, and its settings have to be re-tuned for some dataset sizes,
+- standard indexes such as the k-d tree and FAISS find nearly the exact top 10 much faster than exact search and LSH, because weighted Jaccard is a decreasing function of L1 distance when every profile sums to 1.
 
 ## 3. Hexagonal ring profiles
 

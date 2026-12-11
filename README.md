@@ -41,10 +41,10 @@ Weighted Jaccard is therefore a decreasing function of L1 distance, and the top 
 
 ## Main findings
 
-With 10 cell types, 25-cell neighborhoods and 100,000 neighborhoods in the index (test queries):
+With 10 cell types, 25-cell neighborhoods and 100,000 neighborhoods in the index (test queries; memory as measured by the operating system):
 
-- The weighted MinHash scan is slower than exact search (23.5 against 15.0 ms per query) and uses 20 times the memory, because a 64-value signature is larger than the 10-value profile it summarizes.
-- LSH is 7 to 47 times faster than exact search, but its tables need 50 to 161 MB against 2.6 MB for the profiles, and its settings had to be re-tuned for some dataset sizes.
+- The weighted MinHash scan is slower than exact search (23.5 against 15.0 ms per query) and uses 8 times the memory (53.4 against 6.4 MB), because a 64-value signature is larger than the 10-value profile it summarizes.
+- LSH is 7 to 47 times faster than exact search, but it needs 300 to 477 MB of memory against 6.4 MB for exact search, and its settings had to be re-tuned for some dataset sizes.
 - Standard indexes find the exact top 10 in 0.07 ms (FAISS) and 0.24 ms (k-d tree), against 15.0 ms for exact search, as expected from the L1 equivalence above.
 - With 50 and 200 cell types, the sketches lose the most accuracy: no weighted MinHash scan reaches 0.90 recall, and LSH reaches at most 0.82 with 200 cell types.
 - Binary MinHash, which only records which cell types are present, was tested but not used further. HNSW is included in the package but was not part of the final experiments.
