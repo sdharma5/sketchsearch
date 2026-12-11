@@ -1,13 +1,13 @@
 # Sketch-Based Near-Neighbor Indexing of Cellular Neighborhoods in Spatial Omics Data
 
-`sketchsearch` is a Python package and command-line tool for finding cells with similar *cellular neighborhoods* in spatial omics data. Each cell is described by a *neighborhood profile*, the cell-type composition of its nearest spatial neighbors. Given a query cell, `sketchsearch` returns the cells whose profiles are most similar under weighted Jaccard similarity. Search can be done exactly, with sketch-based indexes (weighted MinHash and locality-sensitive hashing), or with standard nearest-neighbor indexes (k-d tree, k-means, HNSW, FAISS).
+`sketchsearch` is a Python package and command-line tool for finding cells with similar *cellular neighborhoods* in spatial omics data. Each cell is described by a *neighborhood profile*, the cell-type composition of its nearest spatial neighbors. Given a query cell, `sketchsearch` returns the cells whose profiles are most similar under weighted Jaccard similarity, a task we call a *neighborhood query*. Search can be done exactly, with sketch-based indexes (weighted MinHash and locality-sensitive hashing), or with standard nearest-neighbor indexes (k-d tree, k-means, HNSW, FAISS).
 
 ![Overview of sketchsearch](docs/_static/overview.png)
 
 `sketchsearch` can be used for:
 
 - **Querying a neighborhood of interest.** Find every location, in one tissue sample or across many, whose cellular composition resembles a chosen neighborhood.
-- **Benchmarking neighborhood search methods.** Compare exact search, MinHash signature scans, LSH and standard indexes on the same queries, with the same grading and cost reporting.
+- **Benchmarking neighborhood search methods.** Compare exact search, weighted MinHash scans, LSH and standard indexes on the same queries, with the same grading and cost reporting.
 - **Reproducing our experiments.** Rerun the full study on simulated tissues with planted regions, controlled label noise and index sizes from 1,000 to 100,000 neighborhoods.
 
 ## Method overview
@@ -37,16 +37,17 @@ For a pair of neighborhoods with similarity $s$, the probability that LSH consid
 
 $$J(p, q) = \frac{2 - d}{2 + d}.$$
 
-Weighted Jaccard is therefore a decreasing function of L1 distance, and the top neighbors under one are exactly the top neighbors under the other. This is why standard L1 nearest-neighbor indexes return exact answers for this problem.
+Weighted Jaccard is therefore a decreasing function of L1 distance, and the top neighbors under one are exactly the top neighbors under the other. This is why standard nearest-neighbor indexes such as the k-d tree and FAISS, which retrieve the closest profiles and then score them exactly, answer the query almost exactly.
 
 ## Main findings
 
-With 10 cell types and 25-cell neighborhoods:
+With 10 cell types, 25-cell neighborhoods and 100,000 neighborhoods in the index (test queries):
 
-- Exact search is already fast, because each profile has only 10 entries.
-- The weighted MinHash signature scan is slower than exact search and less accurate. A 64-value signature is larger than the profile it summarizes.
-- LSH is several times faster than exact search but uses more memory, and with some banding settings a few queries return fewer than 10 results.
-- Standard indexes such as a k-d tree return exact answers several times faster than exact search, as expected from the L1 equivalence above.
+- The weighted MinHash scan is slower than exact search (23.5 against 15.0 ms per query) and uses 20 times the memory, because a 64-value signature is larger than the 10-value profile it summarizes.
+- LSH is 7 to 47 times faster than exact search, but its tables need 50 to 161 MB against 2.6 MB for the profiles, and its settings had to be re-tuned for some dataset sizes.
+- Standard indexes find the exact top 10 in 0.07 ms (FAISS) and 0.24 ms (k-d tree), against 15.0 ms for exact search, as expected from the L1 equivalence above.
+- With 50 and 200 cell types, the sketches lose the most accuracy: no weighted MinHash scan reaches 0.90 recall, and LSH reaches at most 0.82 with 200 cell types.
+- Binary MinHash, which only records which cell types are present, was tested but not used further. HNSW is included in the package but was not part of the final experiments.
 
 On published CODEX data (the tutorials on the documentation site), with 27 to 28 cell types and 160,000 to 240,000 neighborhoods per index:
 
@@ -120,7 +121,7 @@ In Google Colab, `run_all.ipynb` mounts Google Drive and runs the same command. 
 |---|---|---|
 | `tissues` | `sketchsearch/tissues.py` | simulated tissues and profiles: `data/<dataset>/profiles.npy`, `ids.npy`, `samples.npy`, `regions.npy` |
 | `splits` | `sketchsearch/exact.py` | `split.json` for each dataset, separating index, validation and test samples |
-| `minhash` | `sketchsearch/minhash.py` | weighted and binary MinHash signatures, signature scan results, chosen $K$ |
+| `minhash` | `sketchsearch/minhash.py` | weighted and binary MinHash signatures, weighted MinHash scan results, chosen $K$ |
 | `lsh` | `sketchsearch/lsh.py` | LSH tuning on one dataset and results for the chosen setting on all datasets |
 | `exact` | `sketchsearch/exact.py` | exact search results, used as the answer key for every other method |
 | `team` | `sketchsearch/exact.py` | one combined results table and summary plots |
@@ -147,7 +148,7 @@ python run_all.py --folder /path/to/project --steps hexagon
 
 ## Validation
 
-On the `n1000_seed0` dataset (validation split), the package reproduces the results saved from our original notebooks exactly. The signatures, exact answer keys, LSH results and all signature scan results match on every query. Timings depend on the machine.
+On the `n1000_seed0` dataset (validation split), the package reproduces the results saved from our original notebooks exactly. The signatures, exact answer keys, LSH results and all weighted MinHash scan results match on every query. Timings depend on the machine.
 
 ## Documentation
 

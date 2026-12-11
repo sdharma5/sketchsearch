@@ -1,7 +1,7 @@
 Sketch-Based Near-Neighbor Indexing of Cellular Neighborhoods in Spatial Omics Data
 ===================================================================================
 
-``sketchsearch`` is a Python package and command-line tool for finding cells with similar *cellular neighborhoods* in spatial omics data. Each cell is described by a *neighborhood profile*, the cell-type composition of its nearest spatial neighbors. Given a query cell, ``sketchsearch`` returns the cells whose profiles are most similar under weighted Jaccard similarity. Search can be done exactly, with sketch-based indexes (weighted MinHash and locality-sensitive hashing), or with standard nearest-neighbor indexes (k-d tree, k-means, HNSW, FAISS).
+``sketchsearch`` is a Python package and command-line tool for finding cells with similar *cellular neighborhoods* in spatial omics data. Each cell is described by a *neighborhood profile*, the cell-type composition of its nearest spatial neighbors. Given a query cell, ``sketchsearch`` returns the cells whose profiles are most similar under weighted Jaccard similarity, a task we call a *neighborhood query*. Search can be done exactly, with sketch-based indexes (weighted MinHash and locality-sensitive hashing), or with standard nearest-neighbor indexes (k-d tree, k-means, HNSW, FAISS).
 
 .. figure:: _static/overview.png
    :alt: Overview of sketchsearch
@@ -14,13 +14,13 @@ Applications of sketchsearch
 ----------------------------
 
 * **Querying a neighborhood of interest.** Find every location, in one tissue sample or across many, whose cellular composition resembles a chosen neighborhood.
-* **Benchmarking neighborhood search methods.** Compare exact search, MinHash signature scans, LSH and standard indexes on the same queries, with the same grading and cost reporting.
+* **Benchmarking neighborhood search methods.** Compare exact search, weighted MinHash scans, LSH and standard indexes on the same queries, with the same grading and cost reporting.
 * **Reproducing our experiments.** Rerun the full study on simulated tissues with planted regions, controlled label noise and index sizes from 1,000 to 100,000 neighborhoods.
 
 Project
 -------
 
-``sketchsearch`` was developed for a computational genomics course project. The project asks when an index improves on exact search for neighborhood retrieval. With 10 cell types and 25-cell neighborhoods, exact search is already fast, and the MinHash signature scan is slower than exact search because each signature is larger than the profile it summarizes. Because every profile sums to 1, weighted Jaccard similarity is a decreasing function of L1 distance, so standard L1 indexes such as a k-d tree return exact answers several times faster than exact search. The advantage grows with the data: on the published CODEX spleen and colorectal cancer datasets, with 27 and 28 cell types and 160,000 to 240,000 neighborhoods, exact search takes 20 to 30 ms per query and the k-d tree returns nearly the same matches at least ten times faster. See :doc:`method` for the details and the tutorials for the results.
+``sketchsearch`` was developed for a computational genomics course project. The project asks whether sketching can make neighborhood query faster than exact search without losing accuracy. With 10 cell types and 100,000 neighborhoods, LSH is 7 to 47 times faster than exact search, but it needs much more memory, has to be re-tuned for some dataset sizes and loses the most accuracy with more cell types, while the weighted MinHash scan is slower than exact search because each signature is larger than the profile it summarizes. Because every profile sums to 1, weighted Jaccard similarity is a decreasing function of L1 distance, so standard nearest-neighbor indexes such as the k-d tree and FAISS find the exact top 10 in 0.24 and 0.07 ms, against 15.0 ms for exact search. On the published CODEX spleen and colorectal cancer datasets, with 27 and 28 cell types and 160,000 to 240,000 neighborhoods, exact search takes 20 to 30 ms per query and the k-d tree returns nearly the same matches at least ten times faster. Hexagonal ring profiles, which also record where the cell types lie around a cell, distinguish neighborhoods with the same composition but different arrangements (:doc:`hexagon`). See :doc:`method` for the details and the tutorials for the results.
 
 Getting started with sketchsearch
 ---------------------------------

@@ -47,7 +47,7 @@ Search methods
    * - ``kmeans``
      - Groups all profiles into 9 clusters, following the cellular neighborhood analysis of Schürch et al. (2020), and scores every neighborhood in the query's cluster.
 
-All methods that return candidates finish by scoring them with the exact :math:`J`, so their reported scores are exact. The signature scans report estimated scores.
+All methods that return candidates finish by scoring them with the exact :math:`J`, so their reported scores are exact. The weighted MinHash scans report estimated scores.
 
 Choosing the LSH banding
 ------------------------
@@ -69,7 +69,7 @@ Because :math:`\sum_t p_t = \sum_t q_t = 1`, the numerator and denominator of :m
 
    \sum_t \min(p_t, q_t) = \frac{2 - d}{2}, \qquad \sum_t \max(p_t, q_t) = \frac{2 + d}{2}, \qquad J(p, q) = \frac{2 - d}{2 + d}.
 
-:math:`J` is a decreasing function of :math:`d`, so ranking by weighted Jaccard and ranking by L1 distance give the same order. Any exact L1 nearest-neighbor index returns the exact weighted Jaccard top 10. This explains why tree- and graph-based indexes perform well on fixed-size neighborhood profiles.
+:math:`J` is a decreasing function of :math:`d`, so ranking by weighted Jaccard and ranking by L1 distance give the same order. Any exact L1 nearest-neighbor index therefore returns the exact weighted Jaccard top 10. The k-d tree and FAISS indexes in ``sketchsearch`` retrieve the 50 closest profiles by Euclidean distance, which orders profiles almost the same way, and then score them exactly, so they return almost exactly the same top 10. This explains why standard indexes perform well on fixed-size neighborhood profiles.
 
 Evaluation
 ----------
