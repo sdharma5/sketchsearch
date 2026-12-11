@@ -62,7 +62,7 @@ On published CODEX data (the tutorials on the documentation site), with 27 to 28
 pip install git+https://github.com/sdharma5/sketchsearch.git
 ```
 
-Optional packages: `faiss-cpu` and `hnswlib` for the FAISS and HNSW methods, `simspace` for simulating new tissues, and `pandas`, `matplotlib` and `anndata` for the tutorials.
+Optional packages: `faiss-cpu` and `hnswlib` for the FAISS and HNSW methods, `simspace` for simulating new tissues, and `pandas` and `matplotlib` for the tutorials.
 
 ## Usage
 
@@ -151,7 +151,7 @@ On the `n1000_seed0` dataset (validation split), the package reproduces the resu
 
 ## Documentation
 
-Tutorials and full documentation are available at https://sketchsearch.readthedocs.io. The tutorials comprise a quick start on simulated data and three applications to published CODEX data: the mouse spleen (Goltsev et al., 2018), colorectal cancer (Schürch et al., 2020) and the human tonsil (Tan et al., 2025), and a tutorial on hexagonal ring profiles. To build the documentation locally:
+Tutorials and full documentation are available at https://sketchsearch.readthedocs.io. The tutorials comprise a quick start on simulated data and two applications to published CODEX data, the mouse spleen (Goltsev et al., 2018) and colorectal cancer (Schürch et al., 2020), and a tutorial on hexagonal ring profiles. To build the documentation locally:
 
 ```bash
 pip install -r docs/requirements.txt

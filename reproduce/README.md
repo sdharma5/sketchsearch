@@ -132,14 +132,13 @@ Each part prints its results and saves the same text in a `.txt` file in `result
 
 ## 4. The tutorials
 
-The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their outputs so that the documentation site shows them without running anything. To rerun one, open it in Jupyter from that folder after `pip install -e ".[tutorials]"` (pandas, matplotlib, anndata). The CODEX tutorials download their data the first time they run, from pinned commits of the repositories named below, into `codex_data/`. Timings depend on the machine; every other number should match.
+The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their outputs so that the documentation site shows them without running anything. To rerun one, open it in Jupyter from that folder after `pip install -e ".[tutorials]"` (pandas, matplotlib). The CODEX tutorials download their data the first time they run, from pinned commits of the repositories named below, into `codex_data/`. Timings depend on the machine; every other number should match.
 
 | tutorial | data | what it should show |
 |---|---|---|
 | `quickstart.ipynb` | `data/example_cells.csv` (in the repository): `n10000_seed0`, 14 simulated tissues of 1,000 cells, 10 cell types | 1,000 queries from `tissue2` against 13,000 cells; overall region agreement 0.854 |
 | `mouse_spleen.ipynb` | Goltsev et al. (2018), three BALB/c spleens, via CytoCommunity (about 1.4 MB); 245,280 cells, 27 cell types | 1,000 queries from BALBc-1; compartment agreement 0.751. Method table: k-d tree recall 0.998, LSH 0.973, k-means 0.994, each with agreement 0.749 to 0.751 |
 | `colorectal_cancer.ipynb` | Schürch et al. (2020), via TissueSchematics (about 67 MB); 247,089 cells, 28 cell types, 127 spots, 35 patients | 1,000 queries from patient 1 against the cohort; CN agreement 0.699. Method table: k-d tree recall 0.998, LSH 0.939 |
-| `human_tonsil.ipynb` | Tan et al. (2025), SPACEc example (about 2.5 MB); 2,000 cells, 13 cell types | 1,000 queries from the healthy tonsil against tonsillitis; agreement 0.931; agreement by number of neighbors (5 to 50) |
 | `hexagon.ipynb` | none: the test neighborhoods are built in memory | steps 1 and 2 of section 3: layout agreement 0.739 for Rings with direction against 0.331 for Counting; 0.656 against 0.673 for Shells with 10% wrong labels |
 
 The CODEX tutorials shuffle the rows before assigning cell IDs, with a fixed seed, so that tied matches do not depend on the order of the published files. Rerunning them gives the same matches.

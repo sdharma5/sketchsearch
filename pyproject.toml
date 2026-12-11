@@ -13,7 +13,7 @@ dependencies = ["numpy", "scipy", "scikit-learn"]
 
 [project.optional-dependencies]
 plots = ["matplotlib"]
-tutorials = ["pandas", "matplotlib", "anndata"]
+tutorials = ["pandas", "matplotlib"]
 tissues = ["simspace", "matplotlib"]
 fast = ["faiss-cpu", "hnswlib"]
 

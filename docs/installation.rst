@@ -51,8 +51,6 @@ Optional dependencies
      - used for
    * - ``pandas``, ``matplotlib``
      - the tables and figures in the tutorials
-   * - ``anndata``
-     - reading the AnnData file in the human tonsil tutorial
    * - ``faiss-cpu``
      - ``--method faiss``
    * - ``hnswlib``

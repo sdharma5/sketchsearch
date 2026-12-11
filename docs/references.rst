@@ -27,4 +27,3 @@ Data
 * Hu, Y. et al. (2024). Unsupervised and supervised discovery of tissue cellular neighborhoods from cell phenotypes. *Nature Methods*, 21, 267-278. Source of the copy of the spleen data used in the mouse spleen tutorial.
 * Schurch, C. M. et al. (2020), above. Colorectal cancer tutorial.
 * Bhate, S. S., Barlow, G. L., Schurch, C. M. and Nolan, G. P. (2022). Tissue schematics map the specialization of immune tissue motifs and their appropriation by tumors. *Cell Systems*, 13(2), 109-130. Source of the copy of the colorectal cancer data used in the tutorial.
-* Tan, Y. et al. (2025). SPACEc: a streamlined, interactive Python workflow for multiplexed image processing and analysis. *Nature Communications*, 16, 10652. Human tonsil tutorial.

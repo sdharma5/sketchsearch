@@ -27,7 +27,7 @@ Getting started with sketchsearch
 
 * See :doc:`installation` to install the package.
 * Work through the :doc:`Quick start <notebooks/tutorials/quickstart>` to run a first search on simulated data.
-* Follow the CODEX tutorials on the :doc:`mouse spleen <notebooks/tutorials/mouse_spleen>`, :doc:`colorectal cancer <notebooks/tutorials/colorectal_cancer>` and :doc:`human tonsil <notebooks/tutorials/human_tonsil>` to apply ``sketchsearch`` to published spatial proteomics data.
+* Follow the CODEX tutorials on the :doc:`mouse spleen <notebooks/tutorials/mouse_spleen>` and :doc:`colorectal cancer <notebooks/tutorials/colorectal_cancer>` to apply ``sketchsearch`` to published spatial proteomics data.
 * See :doc:`hexagon` and the :doc:`tutorial <notebooks/tutorials/hexagon>` for hexagonal ring profiles, which also record where the cell types lie around a cell.
 * Report questions and issues on `GitHub <https://github.com/sdharma5/sketchsearch>`_.
 
@@ -49,5 +49,4 @@ Getting started with sketchsearch
    notebooks/tutorials/quickstart
    notebooks/tutorials/mouse_spleen
    notebooks/tutorials/colorectal_cancer
-   notebooks/tutorials/human_tonsil
    notebooks/tutorials/hexagon
