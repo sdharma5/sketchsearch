@@ -146,7 +146,7 @@ The CODEX tutorials shuffle the rows before assigning cell IDs, with a fixed see
 
 ## 5. Where each number in the hexagonal ring profiles section of the report comes from
 
-The report uses some older terms: *same-layout share* for layout agreement, *library* for the index, *practice* and *final-test* queries for the validation and test queries, *cups* for bins and *turns* for rotations.
+Some result files (`simspace_val.*` and `timings_laptop/`, made with the original hexagon scripts) use older terms: *same-layout share* for layout agreement, *library* for the index, *practice* and *final-test* queries for the validation and test queries, *cups* for bins and *turns* for rotations.
 
 | number in the report | file in `results/synthetic/hexagon/` |
 |---|---|
