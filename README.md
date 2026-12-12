@@ -126,9 +126,12 @@ In Google Colab, `run_all.ipynb` mounts Google Drive and runs the same command. 
 | `exact` | `sketchsearch/exact.py` | exact search results, used as the answer key for every other method |
 | `team` | `sketchsearch/exact.py` | one combined results table and summary plots |
 | `comparison` | `sketchsearch/comparison.py` | LSH compared with k-means, k-d tree, HNSW and FAISS |
+| `settings` | `sketchsearch/banding.py`, `sketchsearch/settings.py` | the LSH setting for each dataset size, picked on the validation split: `results/synthetic/chosen_settings.json` |
+| `costs` | `sketchsearch/costs.py` | every method on every dataset with one cost rule (Table 1 of the report), in `results/synthetic/final/`; with `--split test`, also `sketchsearch/test_report.py` and `sketchsearch/region_by_group.py` |
 | `hexagon` | `sketchsearch/hexagon.py` | hexagonal ring profiles: arrangement test, region agreement, cost and fast search, in `results/synthetic/hexagon/` |
+| `types` | `sketchsearch/gen_types.py`, `sketchsearch/types_suite.py` | datasets with 50 and 200 cell types and every method on them (Section 4.2), in `results/synthetic_types/`. Takes hours, so it runs only with `--steps types` |
 
-Steps always run in this order. Steps that create data skip anything that already exists, so dataset folders, splits and signature files are never overwritten.
+Steps always run in this order. Steps that create data skip anything that already exists, so dataset folders, splits and signature files are never overwritten. The CODEX numbers in Table 2 of the report come from `python reproduce/codex_mouse_spleen.py` and `python reproduce/codex_colorectal_cancer.py`.
 
 **Settings.** `sketchsearch/config.py` defines the project folder, the data source (`'synthetic'` or `'real'`) and the split (`'val'` or `'test'`). These can also be set with the `run_all.py` flags. All other settings are at the top of each module. Every setting was chosen on the validation queries only. The test split is meant to be run once, at the end.
 

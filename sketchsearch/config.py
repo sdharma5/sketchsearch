@@ -8,6 +8,6 @@ SPLIT        'val' while tuning, 'test' only once at the end
 import os
 
 # each one can also be set from outside with an environment variable
-FOLDER = os.environ.get('SKETCHSEARCH_FOLDER', '/content/drive/MyDrive/project')
+FOLDER = os.environ.get('SKETCHSEARCH_FOLDER', './project')
 DATA_SOURCE = os.environ.get('SKETCHSEARCH_DATA_SOURCE', 'synthetic')
 SPLIT = os.environ.get('SKETCHSEARCH_SPLIT', 'val')

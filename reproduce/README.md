@@ -1,6 +1,6 @@
 # Reproducing the results
 
-This folder is the one place to start when rerunning anything in the project: the main study (`run_all.py`), the hexagonal ring profiles, and the five tutorials. `results/` holds the saved results that are kept in the repository: those of the hexagonal ring profiles, which the report quotes. The results of the other steps are made by `run_all.py` in your project folder. The tutorials keep their results in their saved outputs, in `docs/notebooks/tutorials/`.
+This folder is the one place to start when rerunning anything in the project: the main study (`run_all.py`), the hexagonal ring profiles, and the four tutorials. `results/` holds the saved results that are kept in the repository: those of the hexagonal ring profiles, which the report quotes. The results of the other steps are made by `run_all.py` in your project folder. The tutorials keep their results in their saved outputs, in `docs/notebooks/tutorials/`.
 
 This README covers:
 1. Setup
@@ -8,6 +8,7 @@ This README covers:
 3. Hexagonal ring profiles
 4. The tutorials
 5. Where each number in the hexagonal ring profiles section of the report comes from
+6. The settings, costs and types steps (Table 1, Section 4.1 and Section 4.2)
 
 ```
 reproduce/
@@ -48,7 +49,10 @@ Steps always run in this order. Steps that create data skip anything that alread
 | `exact` | `sketchsearch/exact.py` | `splits` | `results/synthetic/exact/`: the answer key (`reference/`), `summary_val.csv`, `environment.json` |
 | `team` | `sketchsearch/exact.py` | `minhash`, `lsh`, `exact` | `results/synthetic/`: `team_summary_val.csv`, `by_size_val.csv`, and plots of recall, query time, build time and memory against index size and noise |
 | `comparison` | `sketchsearch/comparison.py` | `minhash` | `results/synthetic/comparison/`: `summary_val.csv`, `comparison_table_val.csv` (mean over seeds, with speed-up against exact), `recall_vs_time.png`, `methods_vs_size.png` |
+| `settings` | `sketchsearch/banding.py`, `sketchsearch/settings.py` | `lsh`, `exact`, `team` | `results/synthetic/banding/` and `results/synthetic/chosen_settings.json`, see section 6 |
+| `costs` | `sketchsearch/costs.py` | `settings` | `results/synthetic/final/`, see section 6 |
 | `hexagon` | `sketchsearch/hexagon.py` | nothing for the arrangement test; `tissues` and `splits` for the rest | `results/synthetic/hexagon/`, see section 3 |
+| `types` | `sketchsearch/gen_types.py`, `sketchsearch/types_suite.py` | `settings`, `costs` | `data/synthetic_types/` and `results/synthetic_types/`, see section 6. Runs only with `--steps types` |
 
 **Checks.**
 - On the `n1000_seed0` dataset (validation split), the package reproduces the results saved from the team's original notebooks exactly. The signatures, exact answer keys, LSH results and all weighted MinHash scan results match on every query.
@@ -142,6 +146,8 @@ The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their out
 
 The CODEX tutorials shuffle the rows before assigning cell IDs, with a fixed seed, so that tied matches do not depend on the order of the published files. Rerunning them gives the same matches.
 
+The two CODEX tutorials are also plain scripts for the command line. From the top folder of the repository, `python reproduce/codex_mouse_spleen.py` and `python reproduce/codex_colorectal_cancer.py` download the data and print the same results (Table 2 of the report).
+
 ## 5. Where each number in the hexagonal ring profiles section of the report comes from
 
 Some result files (`simspace_val.*` and `timings_laptop/`, made with the original hexagon scripts) use older terms: *practice* queries for the validation queries, *description* for profile type, *cup sizes* for bin sizes, *turn* for rotation, *region matching* for region agreement, *groups* for FAISS clusters and *shortlist* for the candidates.
@@ -158,3 +164,61 @@ Some result files (`simspace_val.*` and `timings_laptop/`, made with the origina
 | The figure | `figures/arrangement_test_types10.png` |
 
 The `arrangement_*` files and the figure were made with `sketchsearch/hexagon.py`. `simspace_val.*` and `timings_laptop/` were made with the original hexagon scripts, which the module replaces and reproduces exactly (the same values for every query), so they still use the older terms. Running `cost()` and `fast_search()` again gives the same sizes, recall and agreement, but the times depend on the machine.
+
+## 6. The settings, costs and types steps (Table 1, Section 4.1 and Section 4.2)
+
+These three steps (Shaker) run the comparisons behind Table 1, Section 4.1 and Section 4.2 of the report:
+
+- the LSH setting for each dataset size (K = 32, 8 x 4 for 1,000 neighborhoods; K = 64, 8 x 8 for 10,000; K = 128, 8 x 16 for 100,000);
+- every method on the 27 datasets of the main study, with the same cost measurements for every method (time, index size and memory);
+- region agreement of each method, by region and by cell type;
+- 12 more datasets with 50 and 200 cell types (10,000 and 100,000 neighborhoods, 3 seeds each), and every method on them. With the 27 datasets of the main study, these are the 39 datasets of the report.
+
+They need `pip install faiss-cpu psutil` as well as `requirements.txt`.
+
+```bash
+python run_all.py --folder /path/to/project                                               # includes settings and costs (validation)
+python run_all.py --folder /path/to/project --split test --steps minhash lsh exact team comparison costs
+python run_all.py --folder /path/to/project --steps types                                 # 50 and 200 cell types, validation; hours
+python run_all.py --folder /path/to/project --split test --steps types                    # their test split
+```
+
+Each module can also be run on its own, from the top folder of the repository (set the project folder with `SKETCHSEARCH_FOLDER`):
+
+| module | command | what it does | time* |
+|---|---|---|---|
+| `banding.py` | `python -m sketchsearch.banding` | tries 9 LSH settings on the 9 clean datasets (validation) and picks one per size | 1 min |
+| `settings.py` | `python -m sketchsearch.settings` | collects the chosen settings into `results/synthetic/chosen_settings.json` | seconds |
+| `costs.py` | `python -m sketchsearch.costs --split val` (or `test`) | every method on the 27 datasets: recall, query time, build time, index size and memory, in `results/synthetic/final/` | 3 min |
+| `test_report.py` | `python -m sketchsearch.test_report` | prints the test results by size, next to the validation results | seconds |
+| `region_by_group.py` | `python -m sketchsearch.region_by_group` | region agreement of each method, by region and by cell type (both splits) | 2 min |
+| `gen_types.py` | `python -m sketchsearch.gen_types --types 50 200 --seeds 0 1 2 --size 10000` (then `--size 100000`) | makes the datasets with 50 and 200 cell types (SimSpace), in `data/synthetic_types/` | 10 min, then about 2.5 hours |
+| `types_lean_check.py` | `python -m sketchsearch.types_lean_check` | checks that the low-memory loading gives exactly the same answers; `types_suite.py` does not start without it | 2 min |
+| `types_suite.py` | `python -m sketchsearch.types_suite --split val --group 10K` (then `T10_100K`, `T50_100K`, `T200_100K`, then `--combine`; and `--split test`) | every method on the datasets with 10, 50 and 200 cell types, in `results/synthetic_types/final/` | 6 min for `10K`, 3 min for `T10_100K`, hours for the others |
+
+\* Measured on a 2-core machine. Times depend on the machine. The peak memory of `costs.py` is about 2.2 GB.
+
+`python -m sketchsearch.gen_types --prove-t10` is an extra check: it makes the 10,000-neighborhood dataset with 10 cell types (seed 0) again with the same code, and checks that it matches `data/n10000_seed0` byte for byte.
+
+`shared_any.py`, `minhash_any.py`, `lsh_any.py` and `comparison_any.py` are the team's shared functions, weighted MinHash, LSH and FAISS/k-d tree code, changed only so that they work with any number of cell types. `sparse_exact.py` is an exact search for many cell types, `lean_load.py` reads a large dataset a block at a time, and `save_output.py` copies what a module prints into a text file.
+
+**What you should see.**
+- `banding.py`: the K=64, b=8, r=8 rows match the LSH step's results, and the chosen settings are K=32,b=8,r=4 (1,000), K=64,b=8,r=8 (10,000) and K=128,b=8,r=16 (100,000).
+- `settings.py` and `costs.py`: "Self-check passed" lines. `costs.py` checks that its rows for the team settings match the saved summaries of the minhash, lsh and exact steps within 1e-9.
+- `test_report.py`: "Consistency check with the team test run: PASS".
+- `region_by_group.py`: it recomputes every run and stops if a recall differs from `summary_<split>.csv`.
+
+**Where the report's numbers are.**
+
+| report | file | columns |
+|---|---|---|
+| Table 1, recall and query time | `results/synthetic/final/summary_test.csv`, rows with 100,000 neighborhoods, mean of 3 seeds | `recall_score_mean`, `query_ms_median` |
+| Table 1, memory (the operating system's) | `results/synthetic_types/final/costs_val.csv`, rows `n100000_seed0` to `n100000_seed2` (made by `types_suite.py`, group `T10_100K`), mean of 3 seeds | `os_resident_bytes` |
+| Section 4.1, the 1,000-neighborhood LSH setting (recall 0.977) | `results/synthetic/final/summary_test.csv`, `n1000_seed*`, `lsh_rerank K=32,b=8,r=4` | `recall_score_mean` |
+| Section 4.1, noise | `results/synthetic/final/summary_test.csv`, `n10000_seed*_noise*` | `recall_score_mean` |
+| Section 4.2 | `results/synthetic_types/final/summary_test.csv` | `recall_score_mean`, by number of cell types |
+| Memory measured inside Python, for comparison | `results/synthetic/final/costs_test.csv` | `index_bytes`, `measured_resident_total_bytes` |
+
+**Memory depends on the operating system.** The memory in Table 1 is the operating system's private memory of a fresh process for each method, measured on one Windows laptop (the `os_counter` column says which counter was used). On Linux the same code reads a different counter (resident memory, which also counts shared libraries), so the numbers are higher: for example about 44 MB for exact search instead of 6.4 MB, and 447 and 582 MB for the two LSH settings instead of 300 and 477 MB. The comparison does not change: LSH needs far more memory than exact search. The memory measured inside Python (`measured_resident_total_bytes`) is the same on every machine.
+
+**Library versions.** The sketch methods and exact search give the same numbers on any machine. FAISS and the k-d tree can differ slightly between library versions (up to 0.005 in recall). To get exactly the saved numbers, use `pip install faiss-cpu==1.16.0 scikit-learn==1.9.1`.
