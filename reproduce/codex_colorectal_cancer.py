@@ -1,12 +1,12 @@
 """Command-line version of the colorectal_cancer tutorial (the CODEX numbers in Table 2 of the report).
 Run from the top of the repository:
     python reproduce/codex_colorectal_cancer.py
-It downloads the data into codex_data/ the first time, then prints the results.
+It reads the data shipped in reproduce/data/ and needs no internet. Without that copy, it downloads
+the data into codex_data/ the first time, and later runs read the saved download.
 """
 import sys
 import matplotlib
 matplotlib.use("Agg")
-import io
 import os
 import re
 import subprocess
@@ -21,9 +21,20 @@ plt.rcParams.update({'figure.dpi': 110, 'font.size': 10, 'axes.titlesize': 10.5,
 
 URL = ('https://raw.githubusercontent.com/nolanlab/TissueSchematics/'
        '84fcc8cfd519d99ec6acf6bf94549bc4a5a14e3d/ipynb/windows_and_SCs_spotsover750cells.csv')
+SHIPPED = os.path.dirname(os.path.abspath(__file__)) + '/data/schurch2020_crc_cells.csv.gz'  # in the repository
+RAW = 'codex_data/windows_and_SCs_spotsover750cells.csv'     # a saved download, used if there is no shipped copy
+os.makedirs('codex_data', exist_ok=True)
+source = SHIPPED
+if not os.path.exists(SHIPPED):
+    source = RAW
+    if not os.path.exists(RAW):
+        data = urllib.request.urlopen(URL).read()
+        with open(RAW + '.part', 'wb') as f:      # renamed only when complete, so a cut download is not reused
+            f.write(data)
+        os.replace(RAW + '.part', RAW)
 columns = {'spots': 'sample', 'patients': 'patient', 'groups': 'group', 'X:X': 'x', 'Y:Y': 'y',
            'ClusterName': 'cell_type', 'neighborhood10': 'neighborhood'}
-raw = pd.read_csv(io.BytesIO(urllib.request.urlopen(URL).read()), usecols=list(columns))
+raw = pd.read_csv(source, usecols=list(columns))     # the shipped copy has only these 7 columns
 
 cells = raw.rename(columns=columns)
 cells = cells[cells['cell_type'] != 'dirt']
@@ -31,7 +42,6 @@ cells['neighborhood'] = 'CN ' + cells['neighborhood'].astype(str)
 cells = cells.sample(frac=1, random_state=0).reset_index(drop=True)     # random row order, see below
 cells.insert(0, 'cell_id', np.arange(len(cells)))
 
-os.makedirs('codex_data', exist_ok=True)
 CELLS = 'codex_data/crc_cells.csv'
 cells.to_csv(CELLS, index=False)
 cells.head()

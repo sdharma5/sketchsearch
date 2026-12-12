@@ -1,12 +1,12 @@
 """Command-line version of the mouse_spleen tutorial (the CODEX numbers in Table 2 of the report).
 Run from the top of the repository:
     python reproduce/codex_mouse_spleen.py
-It downloads the data into codex_data/ the first time, then prints the results.
+It reads the data shipped in reproduce/data/ and needs no internet. Without that copy, it downloads
+the data into codex_data/ the first time, and later runs read the saved download.
 """
 import sys
 import matplotlib
 matplotlib.use("Agg")
-import io
 import os
 import re
 import subprocess
@@ -22,7 +22,18 @@ plt.rcParams.update({'figure.dpi': 110, 'font.size': 10, 'axes.titlesize': 10.5,
 
 URL = ('https://raw.githubusercontent.com/huBioinfo/CytoCommunity/'
        '13bd3e69a161b787b04fdf5c75c9d1c764e9cb90/CODEX_SpleenDataset.zip')
-archive = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(URL).read()))
+SHIPPED = os.path.dirname(os.path.abspath(__file__)) + '/data/CODEX_SpleenDataset.zip'  # in the repository
+RAW = 'codex_data/CODEX_SpleenDataset.zip'     # a saved download, used if there is no shipped copy
+os.makedirs('codex_data', exist_ok=True)
+source = SHIPPED
+if not os.path.exists(SHIPPED):
+    source = RAW
+    if not os.path.exists(RAW):
+        data = urllib.request.urlopen(URL).read()
+        with open(RAW + '.part', 'wb') as f:      # renamed only when complete, so a cut download is not reused
+            f.write(data)
+        os.replace(RAW + '.part', RAW)
+archive = zipfile.ZipFile(source)
 
 parts = []
 for name in sorted(archive.namelist()):
@@ -37,7 +48,6 @@ cells = cells.rename(columns={'x_coordinate': 'x', 'y_coordinate': 'y',
 cells = cells.sample(frac=1, random_state=0).reset_index(drop=True)     # random row order, see below
 cells.insert(0, 'cell_id', np.arange(len(cells)))
 
-os.makedirs('codex_data', exist_ok=True)
 CELLS = 'codex_data/spleen_cells.csv'
 cells.to_csv(CELLS, index=False)
 cells.head()

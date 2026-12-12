@@ -9,6 +9,7 @@ figures/
 *.npz
 docs/_build/
 !docs/notebooks/tutorials/data/
+!reproduce/data/
 docs/notebooks/tutorials/codex_data/
 # saved results kept in the repository
 !reproduce/results/

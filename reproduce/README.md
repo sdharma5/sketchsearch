@@ -13,6 +13,7 @@ This README covers:
 ```
 reproduce/
   README.md                         this guide
+  data/                             the CODEX data for the two command-line scripts (Table 2), see data/README.md
   results/synthetic/hexagon/        saved hexagon results, laid out as run_all.py writes them
     timings_laptop/                 the hexagon timings quoted in the report, measured on one laptop
 ```
@@ -135,7 +136,7 @@ Each part prints its results and saves the same text in a `.txt` file in `result
 
 ## 4. The tutorials
 
-The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their outputs so that the documentation site shows them without running anything. To rerun one, open it in Jupyter from that folder after `pip install -e ".[tutorials]"` (pandas, matplotlib). The CODEX tutorials download their data the first time they run, from pinned commits of the repositories named below, into `codex_data/`. Timings depend on the machine; every other number should match.
+The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their outputs so that the documentation site shows them without running anything. To rerun one, open it in Jupyter from that folder after `pip install -e ".[tutorials]"` (pandas, matplotlib). The CODEX tutorials download their data from pinned commits of the repositories named below each time they run, so they need internet. Timings depend on the machine; every other number should match.
 
 | tutorial | data | what it should show |
 |---|---|---|
@@ -146,7 +147,7 @@ The tutorials are notebooks in `docs/notebooks/tutorials/`, saved with their out
 
 The CODEX tutorials shuffle the rows before assigning cell IDs, with a fixed seed, so that tied matches do not depend on the order of the published files. Rerunning them gives the same matches.
 
-The two CODEX tutorials are also plain scripts for the command line. From the top folder of the repository, `python reproduce/codex_mouse_spleen.py` and `python reproduce/codex_colorectal_cancer.py` download the data and print the same results (Table 2 of the report).
+The two CODEX tutorials are also plain scripts for the command line. From the top folder of the repository, `python reproduce/codex_mouse_spleen.py` and `python reproduce/codex_colorectal_cancer.py` print the same results (Table 2 of the report). They need no internet: they read copies of the two CODEX datasets shipped in `reproduce/data/` (2.8 MB in all; sources, papers and what was trimmed are in `reproduce/data/README.md`). The colorectal copy keeps only the 7 columns the script uses. If a copy is missing, the script downloads the original from the pinned commit into `codex_data/` and reuses that download on later runs.
 
 ## 5. Where each number in the hexagonal ring profiles section of the report comes from
 
