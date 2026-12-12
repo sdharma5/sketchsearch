@@ -33,8 +33,8 @@ import numpy as np
 from . import costs as main_costs  # noqa: E402
 from . import types_suite as ts  # noqa: E402
 from .shared_any import N_NEIGHBORS, apply_split, load_dataset, load_split, run_queries  # noqa: E402
-from .comparison_any import (build_faiss, build_kdtree, faiss_candidates, kdtree_candidates,  # noqa: E402
-                             rerank)
+from .comparison import FAISS_NPROBE, build_kdtree, faiss_candidates, kdtree_candidates, rerank  # noqa: E402
+from .hexagon import build_faiss  # noqa: E402
 from .lean_load import self_check_lean  # noqa: E402
 from .save_output import save_output  # noqa: E402
 from .sparse_exact import expand, sparse_search  # noqa: E402
@@ -62,9 +62,9 @@ def current_search(method, config, index, queries, index_profiles, data_dir):
     if method in ['faiss_ivf_rerank', 'kdtree_rerank']:
         sums = index['counts'].sum(axis=1, dtype=np.float64)
         if method == 'faiss_ivf_rerank':
-            built = build_faiss(index_profiles)
+            built = build_faiss(index_profiles, FAISS_NPROBE)
             return lambda i: rerank(faiss_candidates(built, q_profiles[i]), queries['counts'][i], index, sums)
-        tree = build_kdtree(index_profiles)
+        tree, _ = build_kdtree(index_profiles)
         return lambda i: rerank(kdtree_candidates(tree, q_profiles[i]), queries['counts'][i], index, sums)
     built, _, _ = main_costs.build(method, config, index, index_profiles)
     file_sigs = main_costs.signature_file(data_dir, method, config)

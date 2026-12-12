@@ -1,16 +1,15 @@
-"""Shaker's weighted and binary MinHash and the signature scan (as in minhash.py), for any number of cell types.
+"""Shaker's weighted and binary MinHash and the signature scan (minhash.py), for any number of cell types.
 Used by the costs and many-cell-types modules."""
 
 # How it works
-# Every function below is copied unchanged from Shaker's original notebook.
-# Do not edit them here.
-#
-# This version changed only what assumed 10 cell types:
+# The hash tables, the slow check version, the signature scan and the weighted
+# MinHash of each row are imported from minhash.py unchanged. Only what assumed
+# 10 cell types is new here:
 #   - HASH (tables made once for 10 types) is replaced by hash_for(T), which
 #     makes the seed-42 tables for the number of types T in the data.
 #   - weighted_minhash and binary_minhash sign the rows in chunks, so the
-#     temporary arrays stay small at 100000 rows and T = 200. Each row is signed
-#     exactly as before, so the signatures are the same.
+#     temporary arrays stay small at 100000 rows and T = 200. Each chunk is signed
+#     with the code of minhash.py, so the signatures are the same.
 #   - binary_minhash stores the winning type number as uint8 (int8 holds only
 #     up to 127, so types 128 and up were saved wrong; uint8 holds 0 to 255,
 #     enough for T = 200, and still takes 1 byte per position).
@@ -18,18 +17,8 @@ Used by the costs and many-cell-types modules."""
 
 import numpy as np
 
-from .shared_any import K_MAX, SEED, top10
-
-
-# Shaker's code, from Shaker's original notebook section 4.
-def make_hash_parameters(n_types, k_max, seed):
-    rng = np.random.RandomState(seed)
-    params = {}
-    params['r'] = rng.gamma(2.0, 1.0, size=(k_max, n_types))
-    params['c'] = rng.gamma(2.0, 1.0, size=(k_max, n_types))
-    params['beta'] = rng.uniform(0.0, 1.0, size=(k_max, n_types))
-    params['binary_u'] = rng.uniform(0.0, 1.0, size=(k_max, n_types))
-    return params
+from . import minhash as team_minhash
+from .minhash import K_MAX, SEED, TWO_TO_32, icws_slow, make_hash_parameters, pack_pair, signature_scan  # noqa: F401
 
 
 # Changed for more than 10 cell types: the hash numbers every signature uses (seed 42),
@@ -67,72 +56,15 @@ def check_hash_size(profiles, hash_params, k):
                          str(hash_params['r'].shape[0]) + ')')
 
 
-# Shaker's constant, from Shaker's original notebook section 5.
-TWO_TO_32 = 2 ** 32
-
-
-# Shaker's code, from Shaker's original notebook section 5.
-def pack_pair(best_type, best_t):
-    best_type = np.asarray(best_type, dtype=np.int64)
-    best_t = np.asarray(best_t, dtype=np.int64)
-    return best_type * TWO_TO_32 + np.mod(best_t, TWO_TO_32)    # mod makes negative t positive
-
-
-# Shaker's code, from Shaker's original notebook section 5.
-def icws_slow(profile, hash_params, k):
-    signature = []
-    for i in range(k):
-        best_type = -1
-        best_t = 0
-        best_log_a = np.inf
-        for d in range(len(profile)):
-            if profile[d] <= 0:
-                continue                      # types not present can never win
-            r = hash_params['r'][i, d]
-            c = hash_params['c'][i, d]
-            beta = hash_params['beta'][i, d]
-            t = np.floor(np.log(profile[d]) / r + beta)
-            log_a = np.log(c) - r * (t - beta) - r
-            if log_a < best_log_a:
-                best_log_a = log_a
-                best_type = d
-                best_t = int(t)
-        signature.append(int(pack_pair(best_type, best_t)))
-    return np.array(signature, dtype=np.int64)
-
-
-# Changed for more than 10 cell types: signs the rows chunk by chunk with the team's
-# code below (weighted_minhash_block), so the temporaries stay small.
+# Changed for more than 10 cell types: signs the rows chunk by chunk with the weighted_minhash
+# of minhash.py, so the temporaries stay small.
 def weighted_minhash(profiles, hash_params, k):
     check_hash_size(profiles, hash_params, k)
     signatures = np.zeros((profiles.shape[0], k), dtype=np.int64)
     step = chunk_rows(profiles.shape[1])
     for start in range(0, profiles.shape[0], step):
         stop = min(start + step, profiles.shape[0])
-        signatures[start:stop] = weighted_minhash_block(profiles[start:stop], hash_params, k)
-    return signatures
-
-
-# Shaker's code, from Shaker's original notebook section 5 (it was called
-# weighted_minhash there; renamed here, body unchanged).
-def weighted_minhash_block(profiles, hash_params, k):
-    n_rows = profiles.shape[0]
-    signatures = np.zeros((n_rows, k), dtype=np.int64)
-    present = profiles > 0
-    log_weight = np.zeros(profiles.shape)
-    log_weight[present] = np.log(profiles[present])
-    row_numbers = np.arange(n_rows)
-
-    for i in range(k):
-        r = hash_params['r'][i]                     # one value per type, same for every row
-        c = hash_params['c'][i]
-        beta = hash_params['beta'][i]
-        t = np.floor(log_weight / r + beta)         # (rows, types)
-        log_a = np.log(c) - r * (t - beta) - r
-        log_a[~present] = np.inf                    # absent types cannot win
-        best_type = np.argmin(log_a, axis=1)
-        best_t = t[row_numbers, best_type]
-        signatures[:, i] = pack_pair(best_type, best_t)
+        signatures[start:stop] = team_minhash.weighted_minhash(profiles[start:stop], hash_params, k)
     return signatures
 
 
@@ -167,10 +99,3 @@ def binary_minhash_block(profiles, hash_params, k):
         values = np.where(present, u, np.inf)               # absent types get infinity
         signatures[:, i] = np.argmin(values, axis=1)        # present type with the smallest u
     return signatures
-
-
-# Shaker's code, from Shaker's original notebook section 10.
-def signature_scan(q_sig, index_sigs, index_ids):
-    estimated = (index_sigs == q_sig).sum(axis=1) / index_sigs.shape[1]
-    best = top10(estimated, index_ids)
-    return index_ids[best], estimated[best], len(index_ids)

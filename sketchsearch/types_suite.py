@@ -59,13 +59,14 @@ from .shared_any import (DATA_FOLDER, N_NEIGHBORS, PROJECT, SUMMARY_COLUMNS, TOP
                     check_results, evaluate, exact_scores_for, load_results, load_split,
                     peak_memory, region_agreement, run_queries, save_results, seed_and_noise,
                     summarize, write_summary)
-from .comparison_any import (HAVE_FAISS, build_faiss, build_kdtree, faiss_bytes, faiss_candidates,
-                             kdtree_bytes, kdtree_candidates, rerank)
+from .comparison import FAISS_NPROBE, HAVE_FAISS, build_kdtree, faiss_candidates, kdtree_candidates, rerank
+from .hexagon import build_faiss, faiss_bytes
 from .lean_load import lean_load
-from .lsh_any import build_index, index_size, lsh_search
+from .lsh import build_index, index_size, lsh_search
 from .minhash_any import hash_for, weighted_minhash
 from .sparse_exact import expand, sparse_search
 from .sparse_exact import index_bytes as sparse_bytes
+from .settings import read_json
 
 DATA_SOURCE = 'synthetic_types'
 TYPES_RESULTS = PROJECT + '/results/synthetic_types'
@@ -237,9 +238,10 @@ def build_types(method, config, index, profiles=None):
             profiles = make_profiles(index['counts'])      # made outside the timing, as in the notebook
         start = time.perf_counter()
         if method == 'faiss_ivf_rerank':
-            built = build_faiss(profiles)
+            built = build_faiss(profiles, FAISS_NPROBE)
         else:
-            built = {'tree': build_kdtree(profiles)}
+            tree, tree_bytes = build_kdtree(profiles)
+            built = {'tree': tree, 'tree_bytes': tree_bytes}
         built['sums'] = index['counts'].sum(axis=1, dtype=np.float64)   # the re-scoring needs row sums
         return built, 0.0, time.perf_counter() - start
 
@@ -254,7 +256,7 @@ def index_bytes_types(method, config, built, index):
     if method == 'faiss_ivf_rerank':
         return faiss_bytes(built) + rescore
     if method == 'kdtree_rerank':
-        return kdtree_bytes(built['tree']) + rescore
+        return built['tree_bytes'] + rescore
     return main_costs.index_bytes_of(method, config, built, index)
 
 
@@ -598,6 +600,7 @@ def run_watched(child_args, label, limit=MEMORY_LIMIT_BYTES):
     args = [sys.executable, '-u', '-m', 'sketchsearch.types_suite'] + child_args
     env = dict(os.environ, **ONE_THREAD)
     env['PYTHONPATH'] = REPO + os.pathsep + env.get('PYTHONPATH', '')    # so the child finds the package
+    env['SKETCHSEARCH_FOLDER'] = PROJECT      # the full path: the child starts in the project folder
     start = time.perf_counter()
     proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, env=env,
                             cwd=PROJECT)
@@ -666,14 +669,6 @@ def read_csv(path):
     rows = list(csv.DictReader(f))
     f.close()
     return rows
-
-
-# read a json file
-def read_json(path):
-    f = open(path, 'r')
-    out = json.load(f)
-    f.close()
-    return out
 
 
 # save a json file

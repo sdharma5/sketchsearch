@@ -25,6 +25,7 @@ import os
 import sys
 
 from . import config
+from .settings import size_of
 PROJECT = os.path.abspath(config.FOLDER)    # set in config.py
 RESULTS = PROJECT + '/results/synthetic'
 FINAL = RESULTS + '/final'
@@ -69,11 +70,6 @@ def split_label(config):
     if parts[-1] in ROLE_ORDER:
         return ','.join(parts[:-1]), parts[-1]
     return config, ''
-
-
-# the size part of a dataset name, like n10000
-def size_of(dataset):
-    return dataset.split('_')[0]
 
 
 # The test thresholds, word for word: holds if >= 0.90, near if between

@@ -9,7 +9,7 @@ description = "Sketch-based near-neighbor indexing of cellular neighborhoods in 
 readme = "README.md"
 authors = [{name = "Sai"}, {name = "Yash"}, {name = "Shaker"}]
 requires-python = ">=3.9"
-dependencies = ["numpy", "scipy", "scikit-learn"]
+dependencies = ["numpy>=2.0", "scipy", "scikit-learn"]
 
 [project.optional-dependencies]
 plots = ["matplotlib"]

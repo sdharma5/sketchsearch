@@ -72,7 +72,7 @@ from .shared_any import (DATA_FOLDER, N_NEIGHBORS, PROJECT, TOP, apply_split, bi
                     exact_weighted_search, list_datasets, load_dataset, load_results,
                     load_split, peak_memory, region_agreement, run_queries, save_results,
                     seed_and_noise, summarize, to_bits, write_summary)
-from .lsh_any import build_index, index_size, lsh_search
+from .lsh import build_index, index_size, lsh_search
 from .minhash_any import binary_minhash, hash_for, signature_scan, weighted_minhash
 
 DATA_SOURCE = 'synthetic'

@@ -200,7 +200,7 @@ Each module can also be run on its own, from the top folder of the repository (s
 
 `python -m sketchsearch.gen_types --prove-t10` is an extra check: it makes the 10,000-neighborhood dataset with 10 cell types (seed 0) again with the same code, and checks that it matches `data/n10000_seed0` byte for byte.
 
-`shared_any.py`, `minhash_any.py`, `lsh_any.py` and `comparison_any.py` are the team's shared functions, weighted MinHash, LSH and FAISS/k-d tree code, changed only so that they work with any number of cell types. `sparse_exact.py` is an exact search for many cell types, `lean_load.py` reads a large dataset a block at a time, and `save_output.py` copies what a module prints into a text file.
+`shared_any.py` and `minhash_any.py` hold only the parts of the team's shared functions and MinHash code that change for any number of cell types; everything else, and the LSH, k-d tree and FAISS code, is imported from `shared.py`, `minhash.py`, `lsh.py`, `comparison.py` and `hexagon.py` unchanged. `sparse_exact.py` is an exact search for many cell types, `lean_load.py` reads a large dataset a block at a time, and `save_output.py` copies what a module prints into a text file.
 
 **What you should see.**
 - `banding.py`: the K=64, b=8, r=8 rows match the LSH step's results, and the chosen settings are K=32,b=8,r=4 (1,000), K=64,b=8,r=8 (10,000) and K=128,b=8,r=16 (100,000).

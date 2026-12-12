@@ -55,7 +55,7 @@ main() makes them with the team's tissue code (SimSpace), at 10,000 or 100,000 n
 # memory of the whole process tree and adds one row per dataset to
 # results/synthetic_types/generation_log.csv.
 #
-# Lean loader: make_split (shared_any.py, unchanged)
+# Lean loader: make_split (shared.py, unchanged)
 # reads the dataset with load_dataset, which holds about 1.34 GB at 140000 x 200.
 # For that one call the child now hands make_split
 # lean_load (sketchsearch/lean_load.py) instead: it reads only ids, samples and regions,
@@ -77,11 +77,19 @@ import time
 import numpy as np
 
 
-from . import shared_any  # noqa: E402
+from . import shared, shared_any  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))    # the folder that holds sketchsearch/
-from .shared_any import DATA_FOLDER, K_LIST, PROJECT, SEED, make_split  # noqa: E402
+from .shared import N_QUERIES, N_QUERY_SAMPLES, make_split  # noqa: E402  (Yash's settings for split.json)
+from .shared_any import DATA_FOLDER, PROJECT  # noqa: E402
+from .minhash import K_LIST, SEED  # noqa: E402
 from .lean_load import lean_load, same_as_team, self_check_lean  # noqa: E402
+# the team's tissue settings and code, unchanged (tissues.py)
+from .tissues import (CELL_NEIGHBOR_DISTANCE, CELL_SWEEPS, FAVORED_PER_NICHE, GRID_FACTORS, JITTER,  # noqa: E402
+                      MIN_GRID_SIDE, N_NEIGHBORS, N_NICHES, N_SAMPLES, NICHE_NEIGHBOR_DISTANCE, NICHE_SWEEPS,
+                      PHI, THETA_DIAG, THETA_FAVORED, save_dataset)
+from .tissues import N_TYPES as N_PARENTS  # noqa: E402  (the team's 10 cell types)
+from .tissues import build_config as build_team_config  # noqa: E402  (the team's region tables for 10 types)
 
 OUT_FOLDER = DATA_FOLDER + '/synthetic_types'
 LOG_FOLDER = PROJECT + '/results/synthetic_types'
@@ -96,31 +104,9 @@ SINGLE_SEED_S = 75 * 60       # a 100K dataset slower than this makes its T sing
 B2_STATUS_PATH = PROJECT + '/results/synthetic_types/b2_status.csv'
 B2_STATUS_COLUMNS = ['dataset', 'n_types', 'seed', 'size', 'outcome', 'wall_min', 'peak_tree_mb', 'note',
                      'finished_utc']
-N_PARENTS = 10                # the team's 10 cell types
 TIME_LIMIT_S = 1800           # stop one 10K dataset after 30 minutes (no time limit at 100K)
 MEMORY_LIMIT_BYTES = 1.2e9    # this laptop has little free memory
 POLL_S = 0.2
-N_QUERIES = 200               # Yash's settings for split.json
-N_QUERY_SAMPLES = 2
-
-# the team's tissue settings, unchanged
-N_NEIGHBORS = 25
-N_SAMPLES = 14
-N_NICHES = 5
-CONFIG_SEED = 12345
-THETA_FAVORED = 0.8
-THETA_NOISE = 0.3
-THETA_DIAG = 0.6
-FAVORED_PER_NICHE = 3
-NICHE_THETA_OFFDIAG = -0.2
-PHI = 5.0
-CELL_SWEEPS = 4
-NICHE_SWEEPS = 6
-CELL_NEIGHBOR_DISTANCE = 3
-NICHE_NEIGHBOR_DISTANCE = 5
-JITTER = 0.2
-GRID_FACTORS = [1.5, 2.0, 3.0, 5.0]
-MIN_GRID_SIDE = 40
 
 LOG_COLUMNS = ['dataset', 'n_types', 'seed', 'dirichlet_alpha', 'n_cells', 'wall_s', 'simspace_s',
                'profiles_s', 'signing_s', 'peak_tree_bytes', 'peak_one_process_bytes', 'n_processes',
@@ -132,29 +118,7 @@ def say(text):
     print(f'[{time.perf_counter() - START:7.1f} s] {text}', flush=True)
 
 
-# 1. The team's tissue code (section 3), unchanged, 10 types
-
-# the team's region tables for 10 cell types, exactly as before
-def build_team_config():
-    rng = np.random.default_rng(CONFIG_SEED)
-    thetas = []
-    for g in range(N_NICHES):
-        T = rng.uniform(-THETA_NOISE, THETA_NOISE, (N_PARENTS, N_PARENTS))
-        T = (T + T.T) / 2                          # has to be symmetric
-        np.fill_diagonal(T, THETA_DIAG)
-        favored = []
-        for i in range(FAVORED_PER_NICHE):
-            favored.append((2 * g + i) % N_PARENTS)
-        for a in favored:
-            for b in favored:
-                T[a, b] = THETA_FAVORED
-        thetas.append(T)
-    niche_theta = np.full((N_NICHES, N_NICHES), NICHE_THETA_OFFDIAG)
-    np.fill_diagonal(niche_theta, 1.0)
-    return thetas, niche_theta
-
-
-# 2. The subtype split (replaces the team's region formula for T above 10)
+# 1. The subtype split (replaces the team's region formula for T above 10)
 
 # w[g, p] = how parent p's share in region g is split among its S subtypes
 def subtype_weights(n_types, seed, alpha):
@@ -187,7 +151,7 @@ def build_config(n_types, seed, alpha):
     return thetas, niche_theta, w
 
 
-# 3. The team's tissue code (sections 4, 5, 7), with n_types as a setting
+# 2. The team's tissue code (sections 4, 5, 7), with n_types as a setting
 
 # one simulated tissue from SimSpace
 def simulate_tissue(side, seed, n_types, thetas, niche_theta):
@@ -301,17 +265,6 @@ def neighbor_counts(x, y, types, samples, n_types):
     return counts, keep
 
 
-# the team's tissue code (section 9), unchanged
-def save_dataset(folder, counts, ids, cells, types):
-    os.makedirs(folder, exist_ok=True)
-    np.save(folder + '/profiles.npy', (counts / N_NEIGHBORS).astype(np.float64))
-    np.save(folder + '/ids.npy', ids.astype(np.int64))
-    np.save(folder + '/samples.npy', cells['sample'].astype(np.int64))
-    np.save(folder + '/regions.npy', cells['region'].astype(np.int64))
-    np.save(folder + '/coords.npy', np.column_stack([cells['x'], cells['y']]))
-    np.save(folder + '/cell_types.npy', types.astype(np.int64))
-
-
 # Shaker's sign_dataset (Shaker's original notebook), with the hash tables sized by T
 def sign_dataset(folder, n_types):
     from .minhash_any import binary_minhash, hash_for, weighted_minhash
@@ -324,7 +277,7 @@ def sign_dataset(folder, n_types):
              beta=hash_params['beta'], binary_u=hash_params['binary_u'], seed=SEED)
 
 
-# 4. The split with the lean loader
+# 3. The split with the lean loader
 
 # what make_split gets instead of load_dataset: ids, samples and regions,
 # with the profiles checked a block at a time and never held in full
@@ -332,20 +285,25 @@ def lean_split_loader(data_dir):
     return lean_load(data_dir, with_counts=False)
 
 
-# make_split itself is unchanged. It looks up load_dataset in shared_any.py when it
-# runs, so for this one call shared_any.load_dataset is the lean loader, and the
+# make_split itself is unchanged. It looks up load_dataset in shared.py when it
+# runs, so for this one call shared.load_dataset is the given loader, and the
 # team's load_dataset is put back afterwards (also if make_split fails).
-def make_split_lean(folder, seed):
-    team_loader = shared_any.load_dataset
-    shared_any.load_dataset = lean_split_loader
+def make_split_with(loader, folder, seed):
+    team_loader = shared.load_dataset
+    shared.load_dataset = loader
     try:
         return make_split(folder, int(seed), N_QUERIES, n_val_samples=N_QUERY_SAMPLES,
                           n_test_samples=N_QUERY_SAMPLES)
     finally:
-        shared_any.load_dataset = team_loader
+        shared.load_dataset = team_loader
 
 
-# 5. One dataset (child process)
+# make_split with the lean loader
+def make_split_lean(folder, seed):
+    return make_split_with(lean_split_loader, folder, seed)
+
+
+# 4. One dataset (child process)
 
 # this process: memory in use now, and the most it has used so far (Windows peak working set)
 def memory_mb():
@@ -412,7 +370,7 @@ def child(n_types, seed, alpha, folder, sign, size=SIZE):
     print('FACTS ' + json.dumps(facts), flush=True)
 
 
-# 6. The watcher (parent process)
+# 5. The watcher (parent process)
 
 # time_limit None means no time limit: the dataset runs to the end
 def run_child(n_types, seed, alpha, folder, sign, size=SIZE, time_limit=TIME_LIMIT_S):
@@ -516,7 +474,7 @@ def log_row(name, n_types, seed, alpha, folder, run):
     f.close()
 
 
-# 7. Checks
+# 6. Checks
 
 # 1. at T = 10 the tables are the team's, bit for bit
 def self_check():
@@ -566,7 +524,7 @@ def self_check():
 # 200, so all 40 are taken; the random choice still runs and orders them.)
 def check_lean_split():
     import tempfile
-    team_loader = shared_any.load_dataset
+    team_loader = shared.load_dataset
     rng = np.random.default_rng(1)
     counts = rng.multinomial(N_NEIGHBORS, np.full(4, 0.25), size=14 * 20)
     made = []
@@ -578,11 +536,11 @@ def check_lean_split():
             np.save(folder + '/ids.npy', np.random.default_rng(2).permutation(14 * 20).astype(np.int64))
             np.save(folder + '/samples.npy', np.repeat(np.arange(14), 20).astype(np.int64))
             if way == 'team':
-                make_split(folder, 3, N_QUERIES, n_val_samples=N_QUERY_SAMPLES, n_test_samples=N_QUERY_SAMPLES)
+                make_split_with(shared_any.load_dataset, folder, 3)     # the any-T load_dataset
             else:
                 make_split_lean(folder, 3)
             made.append(json.load(open(folder + '/split.json')))
-    assert shared_any.load_dataset is team_loader, 'the team loader was not put back'
+    assert shared.load_dataset is team_loader, 'the team loader was not put back'
     for split in made:
         split.pop('created_utc')
     assert made[0] == made[1] and len(made[0]['val_query_ids']) == 40, 'the lean split differs'

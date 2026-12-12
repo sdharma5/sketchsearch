@@ -27,7 +27,7 @@ from .shared_any import (DATA_FOLDER, PROJECT, TOP, apply_split, check_results,
                     evaluate, exact_weighted_search, load_dataset, load_results,
                     load_split, peak_memory, region_agreement, run_queries,
                     seed_and_noise, summarize, write_summary)
-from .lsh_any import build_index, index_size, lsh_search
+from .lsh import build_index, index_size, lsh_search
 
 SPLIT = 'val'                 # never 'test' in this module
 DATA_SOURCE = 'synthetic'
